@@ -140,7 +140,7 @@ Version 1.3.1 updates TLS certificate trust to reject compromised eMudhra chains
 npm run test:tls
 ```
 
-The [TLS acceptance test](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/tests/tls_trust.rs) uses the application's locked reqwest/rustls dependencies. It first requires a successful HTTPS response from `https://example.com/`, then requires certificate rejection (`CertDistrusted`) for all 12 disclosed eMudhra test chains. A timeout, DNS error or other connection failure does not count as certificate rejection.
+The [TLS acceptance test](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/tests/tls_trust.rs) uses the application's locked reqwest/rustls dependencies. It first requires a successful HTTPS response from `https://example.com/`, then requires certificate rejection (`CertDistrusted`) for all 12 disclosed eMudhra test chains. A timeout, DNS error or other connection failure does not count as certificate rejection.
 
 This test contacts public endpoints and is ignored by the ordinary Rust test run; invoke it explicitly when validating TLS dependency changes. It does not establish installed-app, updater or physical-platform acceptance.
 
@@ -149,8 +149,8 @@ This test contacts public endpoints and is ignored by the ordinary Rust test run
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [package.json](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/package.json)
-- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/CONTRIBUTORS.md)
-- [docs/TESTING.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/TESTING.md)
-- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/CHANGELOG.md)
-- [src-tauri/tests/tls_trust.rs](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/tests/tls_trust.rs)
+- [package.json](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/package.json)
+- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/CONTRIBUTORS.md)
+- [docs/TESTING.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/TESTING.md)
+- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/CHANGELOG.md)
+- [src-tauri/tests/tls_trust.rs](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/tests/tls_trust.rs)

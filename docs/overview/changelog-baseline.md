@@ -11,7 +11,7 @@ The current release is **1.4.0**. The [Changelog](/docs/reference/changelog/) co
 
 [Download v1.4.0](https://github.com/aindaco1/ascii-vj-remix/releases/tag/v1.4.0).
 
-See the [Feature Set](/docs/overview/features/) for current controls and the upstream [release records](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/README.md) for version-specific validation and platform coverage.
+See the [Feature Set](/docs/overview/features/) for current controls and the upstream [release records](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/README.md) for version-specific validation and platform coverage.
 
 
 
@@ -37,11 +37,11 @@ See the [Feature Set](/docs/overview/features/) for current controls and the ups
 - Keep adaptive Stream packets in order and discard work from old sessions.
   Stream remains a development feature.
 
-See the [1.4.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.4.0.md).
+See the [1.4.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/RELEASE_1.4.0.md).
 
 
 
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/CHANGELOG.md)
+- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/CHANGELOG.md)

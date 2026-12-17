@@ -387,8 +387,10 @@ English desktop and Spanish mobile checks found no horizontal overflow.
   DMG, EXE and AppImage, which returned HTTP 200. The public updater manifest
   lists 1.4.0 for nine platform entries.
 - Cross-checked the queue against the release workflow and `src-tauri/src/youtube.rs`.
-  The importer corrects older Dev-only, Mac-only cache and network descriptions
-  in the pinned guides. Remove those substitutions when upstream catches up.
+  The app guides at `a14c4091e11f5539ea2296419327fdb351fd18e3`
+  now describe queue availability, the local cache and network access. Quickstart
+  links to the optional build steps in Contributing. The importer no longer
+  rewrites these passages or strips packaging steps.
 - Refreshed both languages for the queue, 3D touch, ASCII text copy and playback.
   Both generators reproduced identical output. All 19 tests, the production
   build and all five audits passed. Checked the local release pages, feature

@@ -358,11 +358,11 @@ def main() -> int:
         quickstart_body = quickstart.read_text() if quickstart.exists() else ""
         if any(marker not in quickstart_body for marker in [
             "npm ci", "## First-Time Setup", "git submodule update --init shared/dust-wave-platform",
-            "npm run video-io:stage"
+            "npm run video-io:stage", "/docs/development/contributing/#optional-youtube-dev-package"
         ]):
             errors.append(f"{relative(quickstart)}: missing canonical contributor setup")
         for filename, markers in {
-            "development/contributing.md": ["### Optional YouTube Dev package", "ASCILINE_YOUTUBE_RELEASE=1"],
+            "development/contributing.md": ["## Optional YouTube Dev package", "ASCILINE_YOUTUBE_RELEASE=1"],
             "development/shared-desktop-services.md": ["docs/SHARED_DESKTOP_MIGRATION.md", "## Shared-Service Maintenance", "platform-desktop.json"],
             "operations/testing.md": ["## Jev Development Testing", "npm test -- --offline", "platform-desktop.json", "## Spatial renderer changes", "### Audio response", "96 total / 68 accelerated / 28 explicit", "### Fractal accent regression checks", "npm run smoke:wtf", "## Native Video I/O", "npm run test:video-io-alpha", "npm run test:video-io-runtime"],
             "development/rendering-engine.md": ["## Indexed Palette Cycling", "## Spatial stage (1.1.0)", "96 total, 68 accelerated, 28 explicit Canvas", "## Fractal accents", "thirteen vec4s (208 bytes)", "## Native Video I/O", "two consecutive frame submission failures", "one WebGPU rebuild"],

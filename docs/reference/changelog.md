@@ -29,7 +29,7 @@ parent: "Reference"
 - Keep adaptive Stream packets in order and discard work from old sessions.
   Stream remains a development feature.
 
-See the [1.4.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.4.0.md).
+See the [1.4.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/RELEASE_1.4.0.md).
 
 ## [1.3.4] - 2026-11-19
 
@@ -62,7 +62,7 @@ See the [1.4.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/b
 ## [1.3.0] - 2026-10-13
 
 Publication and acceptance evidence are tracked in the
-[1.3.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.0.md).
+[1.3.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/RELEASE_1.3.0.md).
 
 - Add native [NDI®](https://ndi.video/) video input/output on the desktop platform paths and native
   Syphon Metal input/output on macOS, with one selected live input and concurrent
@@ -72,7 +72,7 @@ Publication and acceptance evidence are tracked in the
 - Preserve source transparency independently of glyph selection through GPU,
   Canvas, native output and crossfades; procedural scenes can add visible content.
 - Bundle pinned native runtimes and notices, validate staging and sign nested Mac
-  libraries. See [Dev evidence and remaining release gates](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/NATIVE_VIDEO_IO_DEV.md).
+  libraries. See [Dev evidence and remaining release gates](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/NATIVE_VIDEO_IO_DEV.md).
 
 NDI® is a registered trademark of Vizrt NDI AB.
 
@@ -103,7 +103,7 @@ NDI® is a registered trademark of Vizrt NDI AB.
 - Give optional scene recipes distinct camera heights/tilts, speeds and framing, plus a narrow corridor, pitched cathedral roof, low shoreline and rotating orbital view. Add shared bounded recursive-ruin, Mandelbrot, Mandelbulb and Mandelbox scenes with zoom, detail and shape controls.
 - Keep manual visual and MIDI edits made during a preset transition instead of letting the transition overwrite them; retain the current Custom look and playing media.
 - Preserve the default Classic Camera ASCII selection, Auto backend preference and density limits. The preset ownership contract is now 90 total / 62 accelerated / 28 explicit Canvas.
-- Add geometric, transport, CPU/GPU pixel-parity, trail-decay and video-continuity checks. See [release scope and acceptance](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.1.0.md).
+- Add geometric, transport, CPU/GPU pixel-parity, trail-decay and video-continuity checks. See [release scope and acceptance](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/RELEASE_1.1.0.md).
 
 ## [1.0.6] - 2026-09-25
 
@@ -1138,4 +1138,4 @@ baseline for the current ASCII VJ Remix feature set.
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/CHANGELOG.md)
+- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/CHANGELOG.md)

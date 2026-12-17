@@ -13,7 +13,7 @@ procedure for maintainers. Run commands from the repository root. Use
 [Security](/docs/operations/security/#release-security-posture) for the release security model.
 
 Version-specific decisions and evidence are kept in
-[release records](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/README.md). They are historical snapshots, not the
+[release records](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/README.md). They are historical snapshots, not the
 current release procedure.
 
 ## Distribution notices and corresponding source
@@ -46,7 +46,7 @@ Release sequence:
    launcher scripts; refresh notices and rebundle. Build the runtime and stage
    pinned tools with `node scripts/stage_appimage_runtime.mjs`, then set
    `LDAI_RUNTIME_FILE` to its absolute output path for both bundles. See the
-   [source/build contract](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/third_party/appimage-runtime/README.md). The shared
+   [source/build contract](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/third_party/appimage-runtime/README.md). The shared
    verifier fails if the packaged runtime or corresponding sources change.
 4. `npm run check:distribution` extracts every expected installer/updater format,
    checks notice bytes against the staging manifest, detects lock drift and
@@ -60,7 +60,7 @@ Release sequence:
 
 Do not commit generated source archives or license collections. Preserve the
 original root anti-advertisement license. Demo/test footage is public domain by
-the publisher's [recorded attestation](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/media/PUBLIC-DOMAIN.md). The user chose
+the publisher's [recorded attestation](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/media/PUBLIC-DOMAIN.md). The user chose
 to retain VCR OSD Mono pending redistribution evidence; its author statement is
 preserved, but paid-release clearance remains pending. NDI's component-specific
 terms must not restrict FFmpeg/MPL/other component rights.
@@ -69,7 +69,7 @@ November 4 local evidence: offline build and legal-panel browser smoke; 732
 notice files and FFmpeg source manifest verified inside an ad-hoc signed macOS
 development app; Rust tests passed. This is not notarized release, installation,
 Windows/Linux or paid-update acceptance. The initial release audit and remaining
-rights review are in [paid distribution review](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/proposals/paid-distribution-review.md).
+rights review are in [paid distribution review](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/proposals/paid-distribution-review.md).
 
 ## Evidence and Release Records
 
@@ -88,7 +88,7 @@ check from [Testing](/docs/operations/testing/#hardware-and-platform-checks) and
 [Roadmap](/docs/reference/roadmap/#distribution-and-platform-validation).
 
 Create version-specific records under `docs/releases/`, identify the evidence
-stage and date, and add them to the [release index](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/README.md). Preserve
+stage and date, and add them to the [release index](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/README.md). Preserve
 recorded pending rows as historical evidence; do not silently mark them passed
 because a later release shipped. Durable product behavior belongs in the user
 and architecture guides, and release history belongs in the
@@ -135,7 +135,7 @@ preparation request alone does not call for merging, tagging or dispatching the
 publishing workflow. Record public signing, installer and updater evidence only
 after those stages actually run.
 
-Release branches exercise the [bundled queue](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.4.0.md#bundled-youtube-queue)
+Release branches exercise the [bundled queue](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/RELEASE_1.4.0.md#bundled-youtube-queue)
 on disposable CI runners. Installer uploads stay disabled during these tests.
 Keep `ASCILINE_YOUTUBE_RELEASE=1` set for both the production Rust build and
 packaging. Verify the platform source archives alongside the installers.
@@ -149,7 +149,7 @@ To refresh the Deno notice catalog, extract the pinned Deno archive and run
 with Python 3.11 or newer on the review machine. Inspect unmatched entries
 and verify the dependency versions, V8 and TypeScript notices, tagged source
 trees, and Python source list against yt-dlp's requirements and uv.lock.
-Update [the input hashes](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/third_party/youtube/inputs.json) after review.
+Update [the input hashes](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/third_party/youtube/inputs.json) after review.
 Python is only a maintainer tool for this step.
 
 ## Updater Signing
@@ -309,7 +309,7 @@ under resources/video-io for the current architecture. The Linux deb/rpm
 packages declare the ALSA runtime for audio and Avahi for network discovery.
 Check both package types in fresh containers because the developer packages
 already pull in these libraries on build hosts. AppImage users follow the
-[host setup](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md#linux-ndi-sources-do-not-appear). Bundle notices and pinned
+[host setup](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/USER_GUIDE.md#linux-ndi-sources-do-not-appear). Bundle notices and pinned
 provenance with installers and updater archives. Do not distribute SDK headers,
 NDI Tools or SDK example programs as application dependencies.
 
@@ -322,7 +322,7 @@ hashes before public redistribution; stop on an upstream checksum change. Preser
 Syphon's BSD license. Verify signed dynamic library loading, installer contents,
 clean network-permission/firewall behavior and real input/output after updates.
 Published acceptance evidence and unverified platform/device claims are recorded
-in the [1.3.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.0.md).
+in the [1.3.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/RELEASE_1.3.0.md).
 
 ## Build and Package
 
@@ -397,4 +397,4 @@ direct install and updater download smoke.
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [docs/RELEASING.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/RELEASING.md)
+- [docs/RELEASING.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/RELEASING.md)

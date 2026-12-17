@@ -178,18 +178,6 @@ module SyncAsciiDocs
     (released + [target]).compact.uniq.each do |version|
       content = content.gsub("Available in the #{version} candidate; see [release status]", "Added in #{version}; see [release record]")
     end
-    # The 1.4.0 release bundles the queue on all three platforms. Some upstream
-    # passages still describe the Mac Dev build or omit user-requested downloads.
-    if released.include?("1.4.0")
-      content = content
-        .sub("Standard online runtime paths are limited to", "Standard online runtime paths include")
-        .sub("Only the bundled YouTube Dev candidates may retrieve user-requested\n  recordings.",
-             "Desktop releases and Dev builds with bundled helpers can retrieve recordings\n  on request through the [YouTube queue](/docs/overview/features/#youtube-queue).")
-        .sub("Intentional internet paths are limited to the updater check/download flow and\n  production-only reviewed/sanitized crash report submission.",
-             "Internet access covers updates, reviewed production crash reports and\n  [YouTube downloads](/docs/overview/features/#youtube-queue) on request.")
-        .sub("recordings totaling up to 1 GiB on this Mac.", "recordings totaling up to 1 GiB in the local cache.")
-        .sub("The updater is the intentional online path. It reads:", "The updater reads the public release manifest.")
-    end
     content
   end
 
@@ -247,13 +235,6 @@ module SyncAsciiDocs
   def source_note(files)
     "\n\n## Source Material\n\nThis page is generated from ASCII VJ Remix source material. Primary sources:\n" +
       files.map { |file| "- [#{file}](#{source_link(file)})" }.join("\n") + "\n"
-  end
-
-  def quickstart_setup
-    # Keep the optional packaging procedure in Contributing, off the main setup path.
-    source_sections("docs/CONTRIBUTORS.md", ["Prerequisites", "First-Time Setup"])
-      .sub(/^### Optional YouTube Dev package\n.*?(?=^### |\z)/m,
-           "To test the queue locally, build the [optional YouTube Dev package](/docs/development/contributing/#optional-youtube-dev-package).\n\n")
   end
 
   def pages
@@ -361,7 +342,7 @@ module SyncAsciiDocs
         git checkout #{SOURCE_REF}
         ```
 
-        #{quickstart_setup}
+        #{source_sections("docs/CONTRIBUTORS.md", ["Prerequisites", "First-Time Setup"])}
 
         ## First Verification Path
 
@@ -521,22 +502,22 @@ module SyncAsciiDocs
       if target.start_with?("#")
         next match unless excerpt
 
-        replacement = SECTION_ALIASES["#{current_src}#{target}"] || "#{source_link(current_src)}#{target}"
-        next match.sub("(#{target})", "(#{replacement})")
+        normalized, suffix = current_src, target
+      else
+        path, suffix = target.split(/(?=[?#])/, 2)
+        suffix ||= ""
+        normalized = Pathname(current_src).dirname.join(path).cleanpath.to_s.sub(%r{\A\./}, "")
       end
-      path, suffix = target.split(/(?=[?#])/, 2)
-      suffix ||= ""
-      current_dir = Pathname(current_src).dirname
-      normalized = current_dir.join(path).cleanpath.to_s.sub(%r{\A\./}, "")
       section_target = SECTION_ALIASES["#{normalized}#{suffix}"]
       next match.sub("(#{target})", "(#{section_target})") if section_target
 
       # The overview only includes selected README sections.
       local_target = ALIASES[normalized] unless normalized == "README.md" && !suffix.empty?
-      replacement = local_target || (SOURCE_ROOT.join(normalized).exist? ? source_link(normalized) : nil)
-      raise "Unresolved source link #{target.inspect} in #{current_src}" unless replacement
+      unless local_target || normalized == current_src || SOURCE_ROOT.join(normalized).exist?
+        raise "Unresolved source link #{target.inspect} in #{current_src}"
+      end
 
-      match.sub("(#{target})", "(#{replacement}#{suffix})")
+      match.sub("(#{target})", "(#{local_target || source_link(normalized)}#{suffix})")
     end
   end
 

@@ -14,7 +14,7 @@ La versión actual es **1.4.0**. El [Registro de cambios](/es/docs/reference/cha
 
 [Descargar v1.4.0](https://github.com/aindaco1/ascii-vj-remix/releases/tag/v1.4.0).
 
-Consulte las [Funciones](/es/docs/overview/features/) para conocer los controles actuales y los [registros de publicación del repositorio principal](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/README.md) para la validación y cobertura de plataformas de cada versión.
+Consulte las [Funciones](/es/docs/overview/features/) para conocer los controles actuales y los [registros de publicación del repositorio principal](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/README.md) para la validación y cobertura de plataformas de cada versión.
 
 
 
@@ -31,7 +31,7 @@ Consulte las [Funciones](/es/docs/overview/features/) para conocer los controles
 - Los clips que usan FFmpeg muestran los últimos fotogramas del búfer antes de detenerse o repetirse. Cambiar Target FPS mantiene la velocidad de reproducción.
 - Stream procesa en orden los paquetes adaptativos y descarta el trabajo de sesiones anteriores. Sigue siendo una función de desarrollo.
 
-Consulta el [registro de la versión 1.4.0](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.4.0.md).
+Consulta el [registro de la versión 1.4.0](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/RELEASE_1.4.0.md).
 
 
 
@@ -40,4 +40,4 @@ Consulta el [registro de la versión 1.4.0](https://github.com/aindaco1/ascii-vj
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/CHANGELOG.md)
+- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/CHANGELOG.md)

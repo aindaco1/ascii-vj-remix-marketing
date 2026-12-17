@@ -32,7 +32,7 @@ desktop-only feature is added.
 | `media/` | Built-in demo image/video and hidden development fixtures. |
 | `experiments/` | Legacy/adaptive codec vector and stream experiments. |
 | `scripts/` | Build checks, Podman setup, release helpers, updater helpers, FFmpeg staging/build scripts, and smoke tests. |
-| `docs/` | [Documentation index](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/README.md), user/developer guides, practice guides, release records, and performance evidence. |
+| `docs/` | [Documentation index](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/README.md), user/developer guides, practice guides, release records, and performance evidence. |
 
 ## Prerequisites
 
@@ -75,45 +75,7 @@ macOS arm64 and Windows/Linux x64, and must run before desktop builds/checks.
 The browser-only development path does not use native transports. See
 [native runtime packaging](/docs/operations/release/#native-video-runtime-packaging).
 
-### Optional YouTube Dev package
-
-On Apple silicon, Windows x64 or Linux x64, stage video I/O and FFmpeg
-as for a normal desktop build. Run `npm run licenses:sources` followed by
-`npm run bundle:youtube:dev`. The [packager](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/scripts/bundle_youtube.mjs)
-checks pinned inputs, builds the isolated Dev identity and runs a local
-playlist and sound test against each extracted payload. The Windows build
-uses the WebView2 offline installer and stages an isolated MSYS2 UCRT64
-Python interpreter for the upstream yt-dlp zip application. See
-[the staging script](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/scripts/lib/windows_python.mjs). Linux requires the usual AppImage
-runtime preparation plus unzip and bsdtar on the build host.
-
-On Mac, use an Apple Development signing identity. Only Deno gets JIT.
-Open `youtube-dev/ASCII VJ Remix Dev.app` in the Tauri target directory.
-Other platforms use the usual Dev installer output directories. The
-helpers are under `resources/youtube` on Mac and Windows. Linux uses
-`usr/libexec/ascii-vj-remix-dev/youtube` so the AppImage tooling does not
-rewrite them. All three put notices in `resources/licenses`. Quit other Dev instances first because they
-share preferences and cache. Ordinary builds omit the queue helpers.
-See [component sources and notices](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/third_party/youtube/NOTICE.md).
-
-The release workflow sets `ASCILINE_YOUTUBE_RELEASE=1` for both the
-Rust build and packaging. Production Linux helpers have a separate path,
-`usr/libexec/ascii-vj-remix/youtube`. The Mac build signs the Python
-framework and nested binaries before Tauri copies them into the app.
-Windows and Linux run installer checks on disposable runners with the
-production identifier and no updater feed or release secrets. The Mac
-runner uses the Dev identifier and ad hoc signatures.
-
-To refresh the offline notices, run the following after staging sources.
-
-```sh
-python3 scripts/collect_deno_notices.py "$DENO_SOURCE/Cargo.lock" "$CRATE_CACHE" third_party/youtube/Deno-Dependencies.txt.gz
-python3 scripts/collect_curl_notices.py
-```
-
-Review upstream notices and update their SHA-256 values in
-`third_party/youtube/inputs.json`. The [component inventory](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/third_party/youtube/NOTICE.md)
-lists remaining checks.
+To test the queue locally, build the [optional YouTube Dev package](#optional-youtube-dev-package).
 
 ### Local development
 
@@ -156,6 +118,47 @@ On macOS workspaces stored under iCloud Drive, the Tauri build helper redirects
 target output to `/private/tmp/ascii-vj-remix-tauri-target` so iCloud extended
 attributes do not break app signing. You can override the build directory with
 `ASCILINE_TAURI_TARGET_DIR` or `CARGO_TARGET_DIR`.
+
+## Optional YouTube Dev package
+
+On Apple silicon, Windows x64 or Linux x64, stage video I/O and FFmpeg
+as for a normal desktop build. Run `npm run licenses:sources` followed by
+`npm run bundle:youtube:dev`. The [packager](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/scripts/bundle_youtube.mjs)
+checks pinned inputs, builds the isolated Dev identity and runs a local
+playlist and sound test against each extracted payload. The Windows build
+uses the WebView2 offline installer and stages an isolated MSYS2 UCRT64
+Python interpreter for the upstream yt-dlp zip application. See
+[the staging script](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/scripts/lib/windows_python.mjs). Linux requires the usual AppImage
+runtime preparation plus unzip and bsdtar on the build host.
+
+On Mac, use an Apple Development signing identity. Only Deno gets JIT.
+Open `youtube-dev/ASCII VJ Remix Dev.app` in the Tauri target directory.
+Other platforms use the usual Dev installer output directories. The
+helpers are under `resources/youtube` on Mac and Windows. Linux uses
+`usr/libexec/ascii-vj-remix-dev/youtube` so the AppImage tooling does not
+rewrite them. All three put notices in `resources/licenses`. Quit other Dev
+instances first because they share preferences and cache. Standard Dev builds
+omit the queue helpers.
+See [component sources and notices](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/third_party/youtube/NOTICE.md).
+
+The release workflow sets `ASCILINE_YOUTUBE_RELEASE=1` for both the
+Rust build and packaging. Production Linux helpers have a separate path,
+`usr/libexec/ascii-vj-remix/youtube`. The Mac build signs the Python
+framework and nested binaries before Tauri copies them into the app.
+Windows and Linux run installer checks on disposable runners with the
+production identifier and no updater feed or release secrets. The Mac
+runner uses the Dev identifier and ad hoc signatures.
+
+To refresh the offline notices, run the following after staging sources.
+
+```sh
+python3 scripts/collect_deno_notices.py "$DENO_SOURCE/Cargo.lock" "$CRATE_CACHE" third_party/youtube/Deno-Dependencies.txt.gz
+python3 scripts/collect_curl_notices.py
+```
+
+Review upstream notices and update their SHA-256 values in
+`third_party/youtube/inputs.json`. The [component inventory](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/third_party/youtube/NOTICE.md)
+lists remaining checks.
 
 ## Build cleanup
 
@@ -203,7 +206,7 @@ and verifies the pinned FFmpeg/ffprobe resources for each package set before
 bundling. The
 `ascii-vj-remix-windows-test-<commit>` and
 `ascii-vj-remix-linux-test-<commit>` artifacts are retained for 14 days. See
-[Linux VM QA](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/LINUX_VM_QA.md) for the maintained VM matrix.
+[Linux VM QA](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/LINUX_VM_QA.md) for the maintained VM matrix.
 
 ## Podman Development Shell
 
@@ -311,7 +314,7 @@ Keep capabilities narrow:
 The MIDI command surface is main-window only. Native MIDI code lives
 in `src-tauri/src/midi.rs`; the first supported port is the DIN-connected
 mioXC. Do not grant MIDI or SysEx commands to the output window. See
-[MIDI_UC33E](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md) before changing the hardware profile.
+[MIDI_UC33E](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/MIDI_UC33E.md) before changing the hardware profile.
 
 Select the [MIDI checks](/docs/operations/testing/#midi-uc-33e-or-sysex-changes) for mapping,
 transport, or SysEx changes.
@@ -426,7 +429,7 @@ Do not commit generated sidecar binaries or private release keys.
 Follow the [Release and Updater Guide](/docs/operations/release/) for packaging, signing,
 publication, immutable artifacts, and post-publication acceptance. Use
 [Testing: Release and Updater](/docs/operations/testing/#release-and-updater) for check selection.
-Version-specific evidence lives in [release records](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/README.md).
+Version-specific evidence lives in [release records](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/README.md).
 
 ## Pull Request Checklist
 
@@ -452,7 +455,7 @@ references; `git diff --check` alone does not check links.
 ## License
 
 This fork retains the MIT License with an Anti-Advertisement Restriction in
-[LICENSE](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/LICENSE). It is not the standard MIT license. Its text is unchanged
+[LICENSE](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/LICENSE). It is not the standard MIT license. Its text is unchanged
 from upstream commit
 [`95a3029679b0761663171f5b9afcf28a086a8b3c`](https://github.com/YusufB5/ASCILINE/blob/95a3029679b0761663171f5b9afcf28a086a8b3c/LICENSE)
 (May 3, 2026), which is present in this fork's history. The SHA-256 of both files
@@ -471,8 +474,8 @@ and their applicable notices and review compatibility with this fork. Do not
 assume the current upstream notice describes this fork, or assign its new SDK
 license to the older copied code without checking provenance. Bundled third-party
 assets and sidecars retain their own notices (including
-[Unifont](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/third_party/unifont/README.md) and
-[FFmpeg](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/resources/ffmpeg/README.md)).
+[Unifont](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/third_party/unifont/README.md) and
+[FFmpeg](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/resources/ffmpeg/README.md)).
 
 Contributions must be compatible with that license and with the project's
 local-first runtime policy.
@@ -503,4 +506,4 @@ appear only in Tauri.
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/CONTRIBUTORS.md)
+- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/CONTRIBUTORS.md)

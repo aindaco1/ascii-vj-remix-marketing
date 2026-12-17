@@ -16,7 +16,7 @@ files usually own each kind of change.
 Read these in order before making non-trivial changes:
 
 1. [README](/docs/overview/ascii-vj-remix/): product overview, install basics, first run, and
-   current source/release version. The [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md) owns the full
+   current source/release version. The [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/USER_GUIDE.md) owns the full
    feature set, system requirements, permissions, and troubleshooting.
 2. [Changelog](/docs/reference/changelog/): recent released and unreleased changes.
 3. [Roadmap](/docs/reference/roadmap/): prospective work only.
@@ -29,30 +29,30 @@ Read these in order before making non-trivial changes:
    [Accessibility](/docs/operations/accessibility/), and [Internationalization](/docs/operations/internationalization/) guide
    for the affected behavior.
 
-The [documentation index](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/README.md) routes to every maintained guide. For
+The [documentation index](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/README.md) routes to every maintained guide. For
 packaging, signing, publication, or updater work, also read
 [Release and Updater Guide](/docs/operations/release/). Version-specific
-[release records](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/README.md) preserve historical evidence and do not
+[release records](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/README.md) preserve historical evidence and do not
 replace the current guides.
 
 For MIDI, UC-33e mapping, or SysEx work, also read
-[UC-33e and mioXC MIDI Control](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md).
+[UC-33e and mioXC MIDI Control](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/MIDI_UC33E.md).
 
 For desktop packaging or permissions work, also inspect:
 
-- [Tauri config](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/tauri.conf.json)
-- [Tauri capabilities](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/capabilities/default.json)
-- [macOS Info.plist](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/Info.plist)
-- [macOS entitlements](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/Entitlements.plist)
+- [Tauri config](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/tauri.conf.json)
+- [Tauri capabilities](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/capabilities/default.json)
+- [macOS Info.plist](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/Info.plist)
+- [macOS entitlements](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/Entitlements.plist)
 
 For renderer or Pop Out work, also inspect:
 
-- [Main app controller](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/app.js)
-- [GPU renderer directory](https://github.com/aindaco1/ascii-vj-remix/tree/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/gpu)
-- [Desktop adapter](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/desktop/tauri-adapter.js)
-- [Native output module](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/src/native_output.rs)
-- [Native output GPU presenter](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/src/native_output/gpu.rs)
-- [Native camera module](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/src/native_output/native_camera.rs)
+- [Main app controller](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/app.js)
+- [GPU renderer directory](https://github.com/aindaco1/ascii-vj-remix/tree/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/gpu)
+- [Desktop adapter](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/desktop/tauri-adapter.js)
+- [Native output module](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/src/native_output.rs)
+- [Native output GPU presenter](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/src/native_output/gpu.rs)
+- [Native camera module](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/src/native_output/native_camera.rs)
 
 ## Project Identity
 
@@ -76,11 +76,12 @@ ASCII/cell visuals.
   crash report submission. Explicitly configured macOS licensing pilot builds
   also allow Rust-only activation and authenticated signed private updates;
   installed rendering/use must remain independent of entitlement and networking.
-  See [pilot boundaries](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/proposals/software-licensing-pilot.md). User-enabled NDI® discovery/input/output is an
+  See [pilot boundaries](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/proposals/software-licensing-pilot.md). User-enabled NDI® discovery/input/output is an
   explicit LAN video-sharing path; Syphon is local to the Mac. See
   [native transport security](/docs/operations/security/#native-video-transport-boundary).
 - Desktop releases and Dev builds with bundled helpers can retrieve recordings
-  on request through the [YouTube queue](/docs/overview/features/#youtube-queue). Keep helper arguments and URL construction in Rust, with typed
+  on request through the [YouTube queue](/docs/overview/features/#youtube-queue).
+  Keep helper arguments and URL construction in Rust, with typed
   IDs, no credentials and no remote webview access. Use the local media registry.
 - Preserve the app name: ASCII VJ Remix.
 - Preserve the native app direction for macOS, Windows, and Linux.
@@ -102,7 +103,7 @@ ASCII/cell visuals.
 
 ## Behavior and Ownership Constraints
 
-Use the [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md) for current behavior and
+Use the [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/USER_GUIDE.md) for current behavior and
 [Rendering Engine](/docs/development/rendering-engine/) for the detailed contracts. When editing:
 
 - Preserve the clean-profile Demo Image / Classic Camera ASCII state and keep
@@ -120,11 +121,13 @@ Use the [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84
   runtime system-font lookup. Read the renderer guide before changing bounds.
 - Reuse GPU resources and source-frame versions; do not reduce visual quality
   or resolution to obtain a performance improvement.
-- Keep audio feature frames bounded and raw audio out of IPC and diagnostics.
+- Keep audio feature frames bounded and raw audio out of diagnostics.
+  Audio reactivity uses feature vectors over IPC. For YouTube playback,
+  follow the [cached audio limits](/docs/operations/security/#local-media-and-file-access).
   Preserve safe clamps and avoid rewriting saved presets during modulation.
 - Keep UC-33e control on the documented mioXC DIN path. MIDI targets visual,
   audio, preset, and WTF behavior; it must not target source, Camera, Pop Out,
-  output-display, file, updater, or report actions. Read [MIDI_UC33E](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md)
+  output-display, file, updater, or report actions. Read [MIDI_UC33E](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/MIDI_UC33E.md)
   before changing mapping or hardware policy.
 - Preserve the dense black/white/grey UI with pink/blue state accents. Do not
   reduce control density or add explanatory marketing text inside the app.
@@ -140,20 +143,20 @@ Use this map to find the likely owner of a change:
 
 | Area | Primary Files |
 | --- | --- |
-| Main UI, params, presets, source controls, WTF, audio UI | [app.js](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/app.js), [index.html](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/index.html), [style.css](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/style.css) |
-| GPU renderer and media source abstraction | [renderers/gpu/](https://github.com/aindaco1/ascii-vj-remix/tree/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/gpu) |
-| MIDI mapping, soft takeover, UC-33e profile | [midi-mapping.js](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/shared/midi-mapping.js), [MIDI_UC33E](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md) |
-| Tauri adapter and output-display helpers | [renderers/desktop/](https://github.com/aindaco1/ascii-vj-remix/tree/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/desktop) |
-| Tauri shell, commands, permissions, updater, native audio, native output | [src-tauri/](https://github.com/aindaco1/ascii-vj-remix/tree/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri) |
-| Native MIDI input/output and SysEx | [midi.rs](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/src/midi.rs) |
-| Native video I/O | [video-io.js](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/desktop/video-io.js), [video_io](https://github.com/aindaco1/ascii-vj-remix/tree/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/src/video_io), [runtime provenance](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/resources/video-io/provenance.json) |
-| Native Pop Out renderer | [native_output.rs](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/src/native_output.rs), [gpu.rs](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/src/native_output/gpu.rs) |
-| Platform-native camera paths | [native_camera.rs](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/src/native_output/native_camera.rs), [ffmpeg.rs](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/src/media_engine/ffmpeg.rs) |
-| Rust media engine, codec, FFmpeg sessions | [src-tauri/src/media_engine/](https://github.com/aindaco1/ascii-vj-remix/tree/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/src/media_engine) |
-| Built-in demo media and hidden fixtures | [media/](https://github.com/aindaco1/ascii-vj-remix/tree/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/media) |
-| Codec/vector experiments | [experiments/](https://github.com/aindaco1/ascii-vj-remix/tree/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/experiments) |
-| Build, smoke, release, Podman, FFmpeg scripts | [scripts/](https://github.com/aindaco1/ascii-vj-remix/tree/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/scripts) |
-| User/developer docs | [docs/](https://github.com/aindaco1/ascii-vj-remix/tree/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs) and [README](/docs/overview/ascii-vj-remix/) |
+| Main UI, params, presets, source controls, WTF, audio UI | [app.js](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/app.js), [index.html](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/index.html), [style.css](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/style.css) |
+| GPU renderer and media source abstraction | [renderers/gpu/](https://github.com/aindaco1/ascii-vj-remix/tree/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/gpu) |
+| MIDI mapping, soft takeover, UC-33e profile | [midi-mapping.js](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/shared/midi-mapping.js), [MIDI_UC33E](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/MIDI_UC33E.md) |
+| Tauri adapter and output-display helpers | [renderers/desktop/](https://github.com/aindaco1/ascii-vj-remix/tree/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/desktop) |
+| Tauri shell, commands, permissions, updater, native audio, native output | [src-tauri/](https://github.com/aindaco1/ascii-vj-remix/tree/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri) |
+| Native MIDI input/output and SysEx | [midi.rs](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/src/midi.rs) |
+| Native video I/O | [video-io.js](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/desktop/video-io.js), [video_io](https://github.com/aindaco1/ascii-vj-remix/tree/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/src/video_io), [runtime provenance](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/resources/video-io/provenance.json) |
+| Native Pop Out renderer | [native_output.rs](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/src/native_output.rs), [gpu.rs](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/src/native_output/gpu.rs) |
+| Platform-native camera paths | [native_camera.rs](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/src/native_output/native_camera.rs), [ffmpeg.rs](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/src/media_engine/ffmpeg.rs) |
+| Rust media engine, codec, FFmpeg sessions | [src-tauri/src/media_engine/](https://github.com/aindaco1/ascii-vj-remix/tree/a14c4091e11f5539ea2296419327fdb351fd18e3/src-tauri/src/media_engine) |
+| Built-in demo media and hidden fixtures | [media/](https://github.com/aindaco1/ascii-vj-remix/tree/a14c4091e11f5539ea2296419327fdb351fd18e3/media) |
+| Codec/vector experiments | [experiments/](https://github.com/aindaco1/ascii-vj-remix/tree/a14c4091e11f5539ea2296419327fdb351fd18e3/experiments) |
+| Build, smoke, release, Podman, FFmpeg scripts | [scripts/](https://github.com/aindaco1/ascii-vj-remix/tree/a14c4091e11f5539ea2296419327fdb351fd18e3/scripts) |
+| User/developer docs | [docs/](https://github.com/aindaco1/ascii-vj-remix/tree/a14c4091e11f5539ea2296419327fdb351fd18e3/docs) and [README](/docs/overview/ascii-vj-remix/) |
 
 ## Working Safely
 
@@ -236,19 +239,19 @@ See [Rendering Engine](/docs/development/rendering-engine/) for deeper architect
 
 ## Documentation Update Rules
 
-Use the ownership map in the [documentation index](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/README.md). Update the
+Use the ownership map in the [documentation index](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/README.md). Update the
 closest durable guide and link to it instead of maintaining parallel procedures:
 
 - Product overview, installation basics, first run: [root README](/docs/overview/ascii-vj-remix/).
 - Detailed user behavior, requirements, permissions, troubleshooting:
-  [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md).
+  [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/USER_GUIDE.md).
 - Released/unreleased changes: [Changelog](/docs/reference/changelog/).
 - Proposals and future work: [Roadmap](/docs/reference/roadmap/).
 - Rendering/media/output/audio/MIDI architecture: [Rendering Engine](/docs/development/rendering-engine/).
 - Local setup, development identity, FFmpeg/Podman, contributions:
   [Contributor Guide](/docs/development/contributing/).
 - Packaging, signing, publication, updater procedure: [Release Guide](/docs/operations/release/).
-- Version-specific decisions and evidence: [release records](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/README.md).
+- Version-specific decisions and evidence: [release records](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/README.md).
 - Security, performance, check selection, accessibility, and string ownership:
   the corresponding practice guide linked above.
 - Agent onboarding and source ownership: this file.
@@ -263,4 +266,4 @@ source/CI/artifact/installed-app/physical-platform evidence boundaries.
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [docs/AGENTS.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/AGENTS.md)
+- [docs/AGENTS.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/AGENTS.md)

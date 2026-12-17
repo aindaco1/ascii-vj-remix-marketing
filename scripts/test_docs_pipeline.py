@@ -136,13 +136,11 @@ class SourceSyncTests(unittest.TestCase):
         self.assertEqual(ruby('SyncAsciiDocs.release_copy(input["copy"], target: nil, changelog: input["changelog"])', value),
                          "Added in 1.3.0; see [release record](old).\nAvailable in the 1.4.0 candidate; see [release status](next).")
 
-    def test_queue_availability_changes_only_after_publication(self):
-        original = "Only the bundled YouTube Dev candidates may retrieve user-requested\n  recordings."
-        expression = 'SyncAsciiDocs.release_copy(input, changelog: "## [1.4.0] - %s")'
-        self.assertEqual(ruby(expression % "Unreleased", original), original)
-        published = ruby(expression % "2026-12-16", original)
-        self.assertIn("Desktop releases", published)
-        self.assertIn("/docs/overview/features/#youtube-queue", published)
+    def test_excerpt_links_to_the_full_mirrored_guide(self):
+        link = "[Optional build](#optional-youtube-dev-package)"
+        result = ruby('SyncAsciiDocs.rewrite_links(input, "docs/CONTRIBUTORS.md", excerpt: true)', link)
+        self.assertEqual(result, "[Optional build](/docs/development/contributing/#optional-youtube-dev-package)")
+        self.assertEqual(ruby('SyncAsciiDocs.rewrite_links(input, "docs/CONTRIBUTORS.md")', link), link)
 
 
 class TranslationTests(unittest.TestCase):

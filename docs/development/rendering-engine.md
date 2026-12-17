@@ -47,9 +47,10 @@ Source selection
   -> optional shared native output (Pop Out / NDI / Syphon)
 ```
 
-Source selection can come from built-in media, user-selected files, camera
-streams, mixed cameras, or development stream sessions. The renderer runtime
-chooses the best backend for the active source and environment.
+Sources include built-in media, user-selected files, cached clips from the
+[YouTube queue](/docs/overview/features/#youtube-queue), camera streams, mixed cameras
+and development stream sessions. The renderer runtime chooses the best
+backend for the active source and environment.
 
 ## Source Layer
 
@@ -75,8 +76,8 @@ dialog command and registers the selected file under a session-local media id.
 That media id is exposed to the webview through Tauri's asset protocol.
 MKV files use the bundled FFmpeg raw-frame path immediately. Other selected
 videos try the platform decoder first and retry through bundled FFmpeg if that
-decoder rejects the file. A bundled YouTube clip also checks H.264/AAC
-support first. On its raw path, FFmpeg decodes four-second stereo blocks
+decoder rejects the file. The YouTube queue checks H.264/AAC support
+before playback. On its raw path, FFmpeg decodes four-second stereo blocks
 at 48 kHz. Web Audio schedules them against the raw video clock. Pause,
 loop and source replacement invalidate late buffers and stop scheduled audio.
 Pop Out receives frames only.
@@ -157,8 +158,9 @@ Tauri desktop audio sources:
 The audio layer outputs bounded feature vectors, not raw audio buffers or raw
 visual frames.
 
-Video soundtrack playback belongs to the selected media element. Volume, mute,
-and looping are global playback settings excluded from visual presets (including
+The selected media element plays the soundtrack unless the YouTube queue
+uses the [FFmpeg fallback](#custom-files). Volume, mute, and looping are
+global playback settings excluded from visual presets (including
 older imports) and WTF randomization. Renderer changes reuse the playing source;
 explicit playback edits during a transition still take effect immediately.
 
@@ -558,14 +560,14 @@ Compatibility rules:
 
 The existing cell pass still computes glyph indices, color and coverage.
 When 3D touch is enabled, the presentation pass draws one instanced mesh per
-cell using [shared geometry](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/shared/touch-geometry.wgsl.js).
+cell using [shared geometry](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/shared/touch-geometry.wgsl.js).
 WebGPU and native wgpu consume WGSL directly. WebGL2 uses the spatial shader
 translator. The front samples the existing glyph, the four sides use shaded
 cell color and uncovered cells skip depth writes. Off keeps the fullscreen
 pass. Canvas projects its covered cells in depth order with a reusable scratch
 canvas. Native GPU sharing uses the same presenter as Pop Out.
 
-The [spatial contract](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/shared/spatial-contract.json) marks the
+The [spatial contract](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/shared/spatial-contract.json) marks the
 3D controls global. Gesture position, start time and camera are transient.
 The main view maps pointer positions through the fitted canvas and inverse
 camera. Each renderer computes motion locally from the synchronized clock.
@@ -573,7 +575,7 @@ The presentation uniform block appends four aligned vectors at byte 64.
 The 52-float scene block and the feedback history stay independent.
 
 Copy reads the last submitted cell and coverage textures on demand via
-[cell readback](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/shared/cell-readback.js). Canvas collects the
+[cell readback](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/shared/cell-readback.js). Canvas collects the
 next frame's glyphs during its normal draw. Both serialize top-to-bottom
 rows before projection. No per-frame clipboard transfer or image OCR runs.
 
@@ -803,7 +805,7 @@ UC-33e DIN output
 - The mapping and transport layers are automated-test covered, but physical
   full-bank restore/verification remains an experimental acceptance gap.
 
-See [UC-33e and mioXC MIDI Control](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md) for the physical map.
+See [UC-33e and mioXC MIDI Control](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/MIDI_UC33E.md) for the physical map.
 
 ## Packaging and Offline Runtime
 
@@ -980,4 +982,4 @@ WTF anchors. Both paths exclude the global limit from preset-owned parameters.
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [docs/RENDERING_ENGINE.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/RENDERING_ENGINE.md)
+- [docs/RENDERING_ENGINE.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/RENDERING_ENGINE.md)

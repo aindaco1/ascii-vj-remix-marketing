@@ -46,7 +46,7 @@ Source selection
   -> optional shared native output (Pop Out / NDI / Syphon)
 ```
 
-La selección de fuente puede provenir de medios integrados, archivos seleccionados por el usuario, transmisiones de cámara, cámaras mixtas o sesiones de transmisión de desarrollo. El tiempo de ejecución del renderizador elige el mejor backend para la fuente y el entorno activos.
+Las fuentes incluyen los medios integrados, los archivos que elige el usuario, los clips en caché de la [cola de YouTube](/es/docs/overview/features/#youtube-queue), las cámaras, las mezclas de cámaras y las sesiones de transmisión en desarrollo. El renderizador elige el motor más adecuado para la fuente activa y el entorno.
 
 <a id="source-layer"></a>
 
@@ -67,7 +67,7 @@ Los archivos multimedia adicionales incluidos permanecen ocultos como accesorios
 
 ### Archivos personalizados
 
-El navegador usa sus API de archivos y URL de tipo blob. En Tauri, un comando abre el selector nativo y registra el archivo seleccionado con un identificador válido durante la sesión. La vista web recibe ese identificador mediante el protocolo de recursos de Tauri. Los archivos MKV pasan directamente por la decodificación de fotogramas sin procesar de FFmpeg. Para los demás videos, la aplicación prueba primero el decodificador del sistema y, si este rechaza el archivo, recurre a FFmpeg. Para los clips de la cola de YouTube, también comprueba primero la compatibilidad con H.264 y AAC. Si se usa FFmpeg, este decodifica el audio estéreo a 48 kHz en bloques de cuatro segundos. Web Audio programa su reproducción según el reloj del video. Al pausar, repetir o cambiar la fuente, se descartan los datos que lleguen tarde y se detiene el audio programado. Pop Out solo recibe fotogramas.
+El navegador usa sus API de archivos y URL de tipo blob. En Tauri, un comando abre el selector nativo y registra el archivo seleccionado con un identificador válido durante la sesión. La vista web recibe ese identificador mediante el protocolo de recursos de Tauri. Los archivos MKV pasan directamente por la decodificación de fotogramas sin procesar de FFmpeg. Para los demás videos, la aplicación prueba primero el decodificador del sistema y, si este rechaza el archivo, recurre a FFmpeg. La cola de YouTube comprueba la compatibilidad con H.264 y AAC antes de la reproducción. Si se usa FFmpeg, este decodifica el audio estéreo a 48 kHz en bloques de cuatro segundos. Web Audio programa su reproducción según el reloj del video. Al pausar, repetir o cambiar la fuente, se descartan los datos que lleguen tarde y se detiene el audio programado. Pop Out solo recibe fotogramas.
 
 El límite de seguridad importante es que el renderizador reciba una URL de medio reproducible o una identificación registrada. No obtiene acceso amplio al sistema de archivos.
 
@@ -129,7 +129,7 @@ Fuentes de audio de escritorio Tauri:
 
 La capa de audio genera vectores de características delimitados, no búferes de audio sin formato ni marcos visuales sin formato.
 
-La reproducción del audio del video pertenece al elemento multimedia seleccionado. El volumen, el silencio y la reproducción en bucle son ajustes globales excluidos de los presets visuales (incluidas las importaciones antiguas) y de la aleatorización de WTF. Los cambios de renderizador reutilizan la fuente en reproducción; los cambios explícitos en los ajustes de reproducción durante una transición siguen aplicándose de inmediato.
+El elemento multimedia seleccionado reproduce el audio del video, salvo cuando la cola de YouTube [recurre a FFmpeg](#custom-files). El volumen, el silencio y la reproducción en bucle son ajustes globales. Los presets visuales, incluidos los importados de versiones anteriores, y la selección aleatoria de WTF no los modifican. Al cambiar de renderizador, la fuente sigue en reproducción. Los ajustes de reproducción que hagas durante una transición se aplican de inmediato.
 
 <a id="stream-sessions"></a>
 
@@ -428,11 +428,11 @@ Reglas de compatibilidad:
 
 ## Presentación 3D interactiva y captura de texto
 
-La etapa de cálculo de celdas sigue determinando los índices de los glifos, el color y la cobertura. Con 3D touch activo, la etapa de presentación dibuja una instancia de la malla por celda mediante una [geometría compartida](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/shared/touch-geometry.wgsl.js). WebGPU y wgpu nativo usan WGSL directamente. WebGL2 usa el traductor de shaders espaciales. La cara frontal toma una muestra del glifo existente y las cuatro caras laterales usan el color sombreado de la celda. Las celdas sin cobertura omiten la escritura de profundidad. Off conserva la presentación a pantalla completa. Canvas proyecta las celdas con cobertura en orden de profundidad y reutiliza un lienzo auxiliar. La salida compartida de la GPU nativa usa el mismo módulo de presentación que Pop Out.
+La etapa de cálculo de celdas sigue determinando los índices de los glifos, el color y la cobertura. Con 3D touch activo, la etapa de presentación dibuja una instancia de la malla por celda mediante una [geometría compartida](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/shared/touch-geometry.wgsl.js). WebGPU y wgpu nativo usan WGSL directamente. WebGL2 usa el traductor de shaders espaciales. La cara frontal toma una muestra del glifo existente y las cuatro caras laterales usan el color sombreado de la celda. Las celdas sin cobertura omiten la escritura de profundidad. Off conserva la presentación a pantalla completa. Canvas proyecta las celdas con cobertura en orden de profundidad y reutiliza un lienzo auxiliar. La salida compartida de la GPU nativa usa el mismo módulo de presentación que Pop Out.
 
-El [contrato espacial](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/shared/spatial-contract.json) define los controles 3D como globales. La posición y la hora de inicio del gesto y la posición de la cámara son temporales. La vista principal transforma las coordenadas del puntero según el ajuste del lienzo y la transformación inversa de la cámara. Cada renderizador calcula el movimiento localmente a partir del reloj sincronizado. El bloque de parámetros uniformes de presentación añade cuatro vectores alineados a partir del byte 64. El bloque de escena de 52 valores de punto flotante y el historial de retroalimentación siguen siendo independientes.
+El [contrato espacial](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/shared/spatial-contract.json) define los controles 3D como globales. La posición y la hora de inicio del gesto y la posición de la cámara son temporales. La vista principal transforma las coordenadas del puntero según el ajuste del lienzo y la transformación inversa de la cámara. Cada renderizador calcula el movimiento localmente a partir del reloj sincronizado. El bloque de parámetros uniformes de presentación añade cuatro vectores alineados a partir del byte 64. El bloque de escena de 52 valores de punto flotante y el historial de retroalimentación siguen siendo independientes.
 
-Cuando se pulsa Copy, la [lectura de celdas](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/shared/cell-readback.js) obtiene las últimas texturas de celdas y cobertura enviadas. Canvas recoge los glifos del siguiente fotograma durante el dibujo habitual. Ambos métodos serializan las filas de arriba abajo antes de la proyección. No hay transferencias al portapapeles por fotograma ni reconocimiento óptico de caracteres.
+Cuando se pulsa Copy, la [lectura de celdas](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/renderers/shared/cell-readback.js) obtiene las últimas texturas de celdas y cobertura enviadas. Canvas recoge los glifos del siguiente fotograma durante el dibujo habitual. Ambos métodos serializan las filas de arriba abajo antes de la proyección. No hay transferencias al portapapeles por fotograma ni reconocimiento óptico de caracteres.
 
 <a id="rustffmpeg-media-pipeline"></a>
 
@@ -592,7 +592,7 @@ UC-33e DIN output
 - Captura/restaura paquetes SysEx opacos delimitados a través de la salida mioXC seleccionada sin exponer los permisos MIDI a la ventana de salida.
 - Las capas de mapeo y transporte están cubiertas por pruebas automatizadas, pero la restauración/verificación física del banco completo sigue siendo una brecha de aceptación experimental.
 
-Consulte [UC-33e y mioXC MIDI Control](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md) para ver el mapa físico.
+Consulte [UC-33e y mioXC MIDI Control](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/MIDI_UC33E.md) para ver el mapa físico.
 
 <a id="packaging-and-offline-runtime"></a>
 
@@ -671,4 +671,4 @@ Al cargar presets integrados normales se conservan los campos canónicos del ace
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [docs/RENDERING_ENGINE.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/RENDERING_ENGINE.md)
+- [docs/RENDERING_ENGINE.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/RENDERING_ENGINE.md)

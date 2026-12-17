@@ -113,10 +113,10 @@ The production runtime is intentionally narrow:
   Policy.
 - Production CSP does not allow arbitrary localhost HTTP/WebSocket endpoints;
   localhost stream/dev endpoints exist only in `devCsp`.
-- `npm run check:tauri-policy` verifies the local-only runtime policy, the
-  GitHub updater endpoint exception, and the Rust-only crash reporter command
-  boundary. It also matches each literal frontend Tauri invocation to its
-  generated permission file and main-window capability grant.
+- `npm run check:tauri-policy` verifies the production webview policy, the
+  GitHub updater endpoint and the Rust-only crash reporter. It checks that
+  only the main window can invoke `youtube_media` and matches each literal
+  frontend Tauri invocation to its permission file and capability grant.
 - Capabilities in `src-tauri/capabilities/` split main-window privileges from
   output-window privileges.
 - The main window owns media selection, output management, audio providers, and
@@ -144,7 +144,7 @@ The shared relay also has separately gated adapters for Podcast Visualizer,
 MKV Magic, Auto Subtitle, CutNotes, Road Notice, Paper, and Record. Each owns a
 bounded allowlisted schema and fixed repository routing while reusing serialized
 issue aggregation. These adapters do not broaden the ASCII desktop report
-contract. The [relay guide](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/crash-relay/README.md) owns route-specific schemas,
+contract. The [relay guide](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/crash-relay/README.md) owns route-specific schemas,
 deployment evidence, and deduplication limits; the
 [migration guide](/docs/development/shared-desktop-services/) records shared package ownership
 and changes after the latest desktop release.
@@ -510,11 +510,11 @@ Both activation and updater clients reject redirects, and update URLs must stay
 on the pinned service origin. The existing Tauri signature verifier remains
 mandatory. Rendering and installed use do not depend on coverage or connectivity.
 The default shipping configuration remains on the public feed. See the
-[private-update pilot](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/proposals/software-licensing-pilot.md) for boundaries and
+[private-update pilot](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/proposals/software-licensing-pilot.md) for boundaries and
 acceptance gaps.
 
 
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [docs/SECURITY.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/SECURITY.md)
+- [docs/SECURITY.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/SECURITY.md)

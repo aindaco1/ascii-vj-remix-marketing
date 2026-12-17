@@ -77,7 +77,7 @@ system and an internet connection to load new recordings.
 
 ### Native Video Sharing
 
-Added in 1.3.0; see [release record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.0.md).
+Added in 1.3.0; see [release record](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/RELEASE_1.3.0.md).
 
 Select **NDI® Input** or **Syphon Input** in Source, then choose a discovered
 sender under **Video I/O**. Refresh repeats discovery. Only one transport source
@@ -85,7 +85,7 @@ is selected at a time; presets and WTF keep that source. Syphon is available
 only on macOS. NDI finds senders on the local network; source visibility depends
 on sender settings and network/firewall permissions. On Linux, install the
 Avahi libraries and keep its service running; see
-[Linux NDI discovery](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md#linux-ndi-sources-do-not-appear).
+[Linux NDI discovery](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/USER_GUIDE.md#linux-ndi-sources-do-not-appear).
 
 Enable **NDI Out** and/or **Syphon Out** to share the finished visuals. Set the
 output name and 720p/1080p at 30/60 fps. Pop Out can run at the same time; closing
@@ -104,7 +104,7 @@ These transports carry video only. Use the independent Audio Reactivity controls
 for microphone, system or file audio. NDI High Bandwidth output is implemented;
 HX2/HX3/device compatibility awaits the published interoperability matrix.
 The 1080p60 setting is a target, not a guarantee for every preset and machine.
-See the [tested matrix and remaining acceptance](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.0.md).
+See the [tested matrix and remaining acceptance](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/RELEASE_1.3.0.md).
 
 NDI® is a registered trademark of Vizrt NDI AB. [About NDI](https://ndi.video/).
 
@@ -215,7 +215,7 @@ Columns or switch off 3D touch. Canvas uses a simpler projection.
 - Twenty-three read-only character presets adapted from
   [ascii.today](https://ascii.today/), including Broadway KB, Computer, Doom,
   Ghost, Modular, Standard, Univers, and Doh. The complete credited pack is in
-  [ascii.today Character Presets](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/ASCII_TODAY_PRESETS.md).
+  [ascii.today Character Presets](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/ASCII_TODAY_PRESETS.md).
 - Built-in and My Presets are shown as separate, independently alphabetized
   sections with a live name search. The prior Point & Click Default display
   name is now the more descriptive Dense Color ASCII; its stable preset id is
@@ -344,9 +344,8 @@ and requires a manually captured and verified hardware profile.
 ### Desktop Packaging and Updates
 
 - Built with Tauri v2.
-- Production runtime is local-only by default.
-- The packaged app blocks arbitrary remote HTTP(S) connections through a
-  production Content Security Policy.
+- Local rendering works offline. The production Content Security Policy
+  blocks arbitrary remote HTTP(S) connections from the webview.
 - The app uses narrow Tauri capabilities split by window:
   - The main control window can open selected media and manage output.
   - The output window has a minimal command surface.
@@ -354,7 +353,7 @@ and requires a manually captured and verified hardware profile.
   in the background whenever the production app opens. A current or offline
   check is silent; when a newer release exists, the top-bar Update control shows
   it. If upgrading from 0.9.6 or 0.9.7, see the
-  [legacy updater recovery notes](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md#upgrading-from-096-or-097).
+  [legacy updater recovery notes](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/USER_GUIDE.md#upgrading-from-096-or-097).
 - The same Update control remains available for a manual recheck. Downloading,
   installation, and relaunch remain explicitly user initiated.
 - The Reports control remains visible when no crash reports are pending so the
@@ -389,7 +388,7 @@ connection label, and the buffer counter are not exposed in the normal Source
 UI.
 
 The initial hardware setup and complete controller map live in
-[UC-33e and mioXC guide](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md).
+[UC-33e and mioXC guide](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/MIDI_UC33E.md).
 
 ## Spatial visuals and trails (1.1.0)
 
@@ -402,7 +401,7 @@ Reselecting a built-in preset restores Flat Media. Saved custom presets retain
 their chosen mode, and existing saved settings are not migrated.
 Version 1.1.0 is available in [GitHub Releases](https://github.com/aindaco1/ascii-vj-remix/releases/tag/v1.1.0)
 and through the production in-app updater. See the
-[release record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.1.0.md#published-artifacts-and-acceptance)
+[release record](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/releases/RELEASE_1.1.0.md#published-artifacts-and-acceptance)
 for installer/updater validation and remaining physical-platform checks.
 
 | Preset | Optional Visual mode | Scene after opting in |
@@ -525,4 +524,4 @@ For preview recovery and fallback behavior, see [Rendering Engine: Backend Selec
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [docs/USER_GUIDE.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md)
+- [docs/USER_GUIDE.md](https://github.com/aindaco1/ascii-vj-remix/blob/a14c4091e11f5539ea2296419327fdb351fd18e3/docs/USER_GUIDE.md)
