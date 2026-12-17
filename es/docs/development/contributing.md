@@ -31,7 +31,7 @@ El proyecto es un laboratorio de renderizado Tauri nativo local. Trate esto como
 |`media/`|Imagen/vídeo de demostración integrados y accesorios de desarrollo ocultos.|
 |`experiments/`|Experimentos de secuencias y vectores de códecs heredados/adaptativos.|
 |`scripts/`|Comprobaciones de compilación, configuración de Podman, asistentes de lanzamiento, asistentes de actualización, scripts de preparación/compilación FFmpeg y pruebas de humo.|
-|`docs/`|[Índice de documentación](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/README.md), guías de usuario/desarrollador, guías prácticas, registros de lanzamiento y evidencia de desempeño.|
+|`docs/`|[Índice de documentación](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/README.md), guías de usuario/desarrollador, guías prácticas, registros de lanzamiento y evidencia de desempeño.|
 
 <a id="prerequisites"></a>
 
@@ -71,6 +71,29 @@ npm run video-io:stage
 ```
 
 La preparación de los SDK descarga dependencias de compilación con versiones fijadas desde fuentes oficiales. Es compatible con macOS arm64 y Windows/Linux x64, y debe ejecutarse antes de compilar o verificar la app de escritorio. El desarrollo solo para navegador no utiliza transportes nativos. Consulta el [empaquetado de bibliotecas de video nativo](/es/docs/operations/release/#native-video-runtime-packaging).
+
+<a id="optional-youtube-dev-package"></a>
+
+### Paquete Dev opcional con YouTube
+
+En Mac con chip de Apple, Windows x64 o Linux x64, prepara la entrada y salida de video y FFmpeg como en cualquier compilación de escritorio. Ejecuta `npm run licenses:sources` y luego `npm run bundle:youtube:dev`. El [empaquetador](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/scripts/bundle_youtube.mjs) verifica las versiones fijadas de los componentes, compila la aplicación con la identidad Dev aislada y prueba una lista de reproducción y el sonido con los archivos extraídos de cada paquete. En Windows usa el instalador sin conexión de WebView2 y prepara un intérprete de Python MSYS2 UCRT64 aislado para la aplicación ZIP original de yt-dlp. Consulta el [script de preparación](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/scripts/lib/windows_python.mjs). En Linux, además de preparar el entorno de ejecución de AppImage como de costumbre, instala unzip y bsdtar en el equipo de compilación.
+
+En Mac, usa una identidad de firma Apple Development. Solo Deno recibe permisos de compilación JIT. Abre `youtube-dev/ASCII VJ Remix Dev.app` en el directorio de destino de Tauri. En las otras plataformas, busca los instaladores Dev en los directorios de salida habituales. En Mac y Windows, las herramientas auxiliares se encuentran en `resources/youtube`. Linux usa `usr/libexec/ascii-vj-remix-dev/youtube` para evitar que las herramientas de AppImage las modifiquen. Las tres plataformas guardan los avisos en `resources/licenses`. Cierra primero las demás instancias Dev, ya que comparten preferencias y caché. Las compilaciones de desarrollo habituales omiten las herramientas de la cola. Consulta las [fuentes y los avisos de los componentes](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/third_party/youtube/NOTICE.md).
+
+El flujo de publicación establece `ASCILINE_YOUTUBE_RELEASE=1` tanto al compilar Rust como al empaquetar la aplicación. En Linux, las herramientas de producción usan una ruta propia, `usr/libexec/ascii-vj-remix/youtube`. En Mac, el proceso de compilación firma el framework de Python y los binarios anidados antes de que Tauri los copie en la aplicación. Windows y Linux prueban los instaladores en entornos desechables con el identificador de producción, sin canal de actualizaciones ni secretos de publicación. El entorno de Mac usa el identificador Dev y firmas ad hoc.
+
+Para actualizar los avisos disponibles sin conexión, prepara las fuentes y ejecuta estos comandos.
+
+```sh
+python3 scripts/collect_deno_notices.py "$DENO_SOURCE/Cargo.lock" "$CRATE_CACHE" third_party/youtube/Deno-Dependencies.txt.gz
+python3 scripts/collect_curl_notices.py
+```
+
+Revisa los avisos de los proyectos originales y actualiza sus valores SHA-256 en `third_party/youtube/inputs.json`. El [inventario de componentes](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/third_party/youtube/NOTICE.md) enumera las comprobaciones pendientes.
+
+<a id="local-development"></a>
+
+### Desarrollo local
 
 Ejecute el servidor de desarrollo del navegador:
 
@@ -134,7 +157,7 @@ Cuando una versión publicada supere la aceptación de instaladores y actualizac
 
 La [Referencia rápida de pruebas](/es/docs/operations/testing/#quick-reference) posee comandos de validación; sus [conjuntos de verificación recomendados](/es/docs/operations/testing/#recommended-check-sets) explican cuál ejecutar para variar.
 
-Las solicitudes de extracción del mismo repositorio también empaquetan artefactos de desarrollo deshabilitados por el actualizador después de que pasa la puerta de escritorio de la plataforma. El instalador sin firmar `ASCII VJ Remix Dev` Windows se construye en modo de lanzamiento, verifica el subsistema gráfico PE y se instala junto con la identidad de producción. Linux produce paquetes AppImage, deb y rpm a partir de la misma identidad de desarrollo. CI crea y verifica los recursos FFmpeg/ffprobe anclados para cada conjunto de paquetes antes de agruparlos. Los artefactos `ascii-vj-remix-windows-test-<commit>` y `ascii-vj-remix-linux-test-<commit>` se conservan durante 14 días. Consulte [Linux VM QA](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/LINUX_VM_QA.md) para conocer la matriz de VM mantenida.
+Las solicitudes de extracción del mismo repositorio también empaquetan artefactos de desarrollo deshabilitados por el actualizador después de que pasa la puerta de escritorio de la plataforma. El instalador sin firmar `ASCII VJ Remix Dev` Windows se construye en modo de lanzamiento, verifica el subsistema gráfico PE y se instala junto con la identidad de producción. Linux produce paquetes AppImage, deb y rpm a partir de la misma identidad de desarrollo. CI crea y verifica los recursos FFmpeg/ffprobe anclados para cada conjunto de paquetes antes de agruparlos. Los artefactos `ascii-vj-remix-windows-test-<commit>` y `ascii-vj-remix-linux-test-<commit>` se conservan durante 14 días. Consulte [Linux VM QA](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/LINUX_VM_QA.md) para conocer la matriz de VM mantenida.
 
 <a id="podman-development-shell"></a>
 
@@ -229,7 +252,7 @@ Mantenga las capacidades limitadas:
 - Ventana principal: selección de medios, gestión de salida, proveedores de audio, actualizador.
 - Ventana de salida: permisos mínimos de escucha/cierre/pantalla completa únicamente.
 
-La superficie de comando MIDI es únicamente la ventana principal. El código nativo MIDI se encuentra en `src-tauri/src/midi.rs`; El primer puerto admitido es el mioXC con conexión DIN. No otorgue comandos MIDI o SysEx a la ventana de salida. Consulte [MIDI_UC33E](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/MIDI_UC33E.md) antes de cambiar el perfil de hardware.
+La superficie de comando MIDI es únicamente la ventana principal. El código nativo MIDI se encuentra en `src-tauri/src/midi.rs`; El primer puerto admitido es el mioXC con conexión DIN. No otorgue comandos MIDI o SysEx a la ventana de salida. Consulte [MIDI_UC33E](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md) antes de cambiar el perfil de hardware.
 
 Seleccione [MIDI comprueba](/es/docs/operations/testing/#midi-uc-33e-or-sysex-changes) para cambios de mapeo, transporte o SysEx.
 
@@ -318,7 +341,7 @@ El flujo de trabajo de lanzamiento crea FFmpeg a partir del tarball fuente ofici
 
 ## Trabajo de lanzamiento y actualización
 
-Siga la [Guía de lanzamiento y actualización](/es/docs/operations/release/) para empaquetar, firmar, publicar, artefactos inmutables y aceptación posterior a la publicación. Utilice [Prueba: Lanzamiento y Actualizador](/es/docs/operations/testing/#release-and-updater) para seleccionar la verificación. La evidencia específica de la versión se encuentra en [registros de publicación](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/README.md).
+Siga la [Guía de lanzamiento y actualización](/es/docs/operations/release/) para empaquetar, firmar, publicar, artefactos inmutables y aceptación posterior a la publicación. Utilice [Prueba: Lanzamiento y Actualizador](/es/docs/operations/testing/#release-and-updater) para seleccionar la verificación. La evidencia específica de la versión se encuentra en [registros de publicación](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/README.md).
 
 <a id="pull-request-checklist"></a>
 
@@ -345,11 +368,11 @@ Elija el [conjunto de comprobaciones recomendado](/es/docs/operations/testing/#r
 
 ## Licencia
 
-Esta bifurcación conserva la licencia MIT con una restricción antipublicidad en [LICENSE](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/LICENSE). No es la licencia estándar del MIT. Su texto no ha cambiado desde la confirmación ascendente [`95a3029679b0761663171f5b9afcf28a086a8b3c`](https://github.com/YusufB5/ASCILINE/blob/95a3029679b0761663171f5b9afcf28a086a8b3c/LICENSE) (3 de mayo de 2026), que está presente en el historial de esta bifurcación. El SHA-256 de ambos archivos es `7fb645f1d4eafa849eaf8332b0e32ab0c9d4f6b4c42a648c45e5edaf783e159b`.
+Esta bifurcación conserva la licencia MIT con una restricción antipublicidad en [LICENSE](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/LICENSE). No es la licencia estándar del MIT. Su texto no ha cambiado desde la confirmación ascendente [`95a3029679b0761663171f5b9afcf28a086a8b3c`](https://github.com/YusufB5/ASCILINE/blob/95a3029679b0761663171f5b9afcf28a086a8b3c/LICENSE) (3 de mayo de 2026), que está presente en el historial de esta bifurcación. El SHA-256 de ambos archivos es `7fb645f1d4eafa849eaf8332b0e32ab0c9d4f6b4c42a648c45e5edaf783e159b`.
 
 Upstream adoptó un aviso de licencia diferente el 3 de septiembre de 2026 en [`9921b0dfddfebdcaa7081cfca918fc668a330e06`](https://github.com/YusufB5/ASCILINE/blob/9921b0dfddfebdcaa7081cfca918fc668a330e06/LICENSE): AGPL-3.0-o posterior para su motor/servidor Python y MIT estándar para su SDK/decodificadores de cliente JavaScript. Yusuf informó ese cambio en [#38](https://github.com/aindaco1/ascii-vj-remix/issues/38). El 16 de septiembre de 2026, el mantenedor de la bifurcación decidió conservar la licencia existente y documentar esta procedencia; En esa revisión no se importó ningún código ascendente ni ningún texto de licencia nuevo.
 
-Antes de importar código ascendente posterior, registre la revisión exacta, los archivos afectados y sus avisos aplicables y revise la compatibilidad con esta bifurcación. No asuma que el aviso actual describe esta bifurcación ni asigne su nueva licencia de SDK al código copiado anterior sin verificar su procedencia. Los activos y sidecars de terceros incluidos conservan sus propios avisos (incluidos [Unifont](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/third_party/unifont/README.md) y [FFmpeg](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/src-tauri/resources/ffmpeg/README.md)).
+Antes de importar código ascendente posterior, registre la revisión exacta, los archivos afectados y sus avisos aplicables y revise la compatibilidad con esta bifurcación. No asuma que el aviso actual describe esta bifurcación ni asigne su nueva licencia de SDK al código copiado anterior sin verificar su procedencia. Los activos y sidecars de terceros incluidos conservan sus propios avisos (incluidos [Unifont](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/third_party/unifont/README.md) y [FFmpeg](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/resources/ffmpeg/README.md)).
 
 Las contribuciones deben ser compatibles con esa licencia y con la política de tiempo de ejecución local primero del proyecto.
 
@@ -369,4 +392,4 @@ Los flujos de escritorio y publicación preparan las mismas dependencias fijadas
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/CONTRIBUTORS.md)
+- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/CONTRIBUTORS.md)

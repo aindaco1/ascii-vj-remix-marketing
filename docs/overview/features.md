@@ -17,9 +17,11 @@ This page describes the current ASCII VJ Remix feature baseline for developers p
 - Built-in H.264/MP4 Demo Video on macOS and Windows, with a matching VP8/WebM
   asset selected on clean Linux installations.
 - User-selected local image and video files.
+- [YouTube queue](/docs/overview/features/#youtube-queue) in desktop releases.
 - MKV selection support in the desktop file picker. If the platform webview
   cannot decode the built-in demo or a selected video, the desktop app retries
-  it through the bundled FFmpeg path.
+  it through the bundled FFmpeg path. Target FPS controls rendering speed.
+  The clip runs on its own clock. With Loop off the last frame stays visible.
 - Local webcam/camera input.
 - Multiple simultaneous cameras when the operating system and desktop runtime
   allow it.
@@ -27,9 +29,55 @@ This page describes the current ASCII VJ Remix feature baseline for developers p
 - Camera controls appear directly under the Source panel while Camera is active.
 - Static media and camera frames stay local unless you explicitly enable a video sharing output.
 
+### Video playback
+
+Use **Pause** under **Source** to hold the current video frame and silence
+its audio. **Play** resumes from that position. The renderer and visual
+effects keep running, including in Pop Out. The main **Stop** button still
+stops the renderer.
+
+**Mute**, **Unmute** and the volume slider control the video's soundtrack.
+The same settings appear under **Playback**. Audio Reactivity controls the
+response of visual effects to sound. Local files using the raw FFmpeg fallback
+show **No audio**. The YouTube queue has a separate audio decoder for this
+case and retains its volume controls.
+
+### YouTube queue
+
+Open **Source → YouTube**, paste a link and choose **Load and play**.
+Use only recordings you have permission to download and remix. Check
+[YouTube's terms](https://www.youtube.com/static?template=terms) for restrictions
+on automated access and downloads. The desktop packages for Apple
+silicon, Windows x64 and Linux x64 include yt-dlp, its Python runtime, the
+JavaScript solver, Deno, FFmpeg and FFprobe. No extra helper install or
+first-run tool download is needed. The app still needs a supported operating
+system and an internet connection to load new recordings.
+
+- A video, Short or youtu.be link loads one recording. A playlist link or
+  watch link with `list=` loads the playlist. For a channel, use its
+  `/@handle` or `/channel/UC…` link. Remix reads up to 100 entries from
+  the playlist or the channel's Videos tab.
+- A moving bar in the queue and Source panel indicates loading. The first
+  recording downloads before playback starts. Remix selects MP4
+  up to 720p and accepts clips up to 512 MiB. While it plays, the next
+  clip downloads. **Next ready** means you can switch without waiting for
+  that download. Large files and slow networks can leave a gap.
+- YouTube starts with sound enabled at the current volume. Your YouTube
+  mute choice lasts for this session. Returning to local media restores
+  its mute setting. If autoplay starts silently, choose **Unmute**.
+- Use **Prev** and **Next**, or click the position between them to choose
+  a clip. **Shuffle next** rearranges upcoming clips. **Loop** repeats a
+  single video or wraps the whole queue. Preset playlists work independently.
+- **Cancel loading** stops pending work. If a clip is unavailable, choose
+  another row. Live streams, sign-in and private videos are unsupported.
+  YouTube may also limit access to public videos.
+- The queue lasts for this session. Remix keeps up to eight completed
+  recordings totaling up to 1 GiB in the local cache. **Clear cache** keeps the
+  current clip. Switch to a different source first to clear everything.
+
 ### Native Video Sharing
 
-Added in 1.3.0; see [release record](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.3.0.md).
+Added in 1.3.0; see [release record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.0.md).
 
 Select **NDI® Input** or **Syphon Input** in Source, then choose a discovered
 sender under **Video I/O**. Refresh repeats discovery. Only one transport source
@@ -37,7 +85,7 @@ is selected at a time; presets and WTF keep that source. Syphon is available
 only on macOS. NDI finds senders on the local network; source visibility depends
 on sender settings and network/firewall permissions. On Linux, install the
 Avahi libraries and keep its service running; see
-[Linux NDI discovery](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md#linux-ndi-sources-do-not-appear).
+[Linux NDI discovery](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md#linux-ndi-sources-do-not-appear).
 
 Enable **NDI Out** and/or **Syphon Out** to share the finished visuals. Set the
 output name and 720p/1080p at 30/60 fps. Pop Out can run at the same time; closing
@@ -56,7 +104,7 @@ These transports carry video only. Use the independent Audio Reactivity controls
 for microphone, system or file audio. NDI High Bandwidth output is implemented;
 HX2/HX3/device compatibility awaits the published interoperability matrix.
 The 1080p60 setting is a target, not a guarantee for every preset and machine.
-See the [tested matrix and remaining acceptance](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.3.0.md).
+See the [tested matrix and remaining acceptance](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.0.md).
 
 NDI® is a registered trademark of Vizrt NDI AB. [About NDI](https://ndi.video/).
 
@@ -102,6 +150,49 @@ NDI® is a registered trademark of Vizrt NDI AB. [About NDI](https://ndi.video/)
   their chosen color.
 - Stats overlay is enabled by default and remains user-controlled.
 
+### Copy as ASCII text
+
+Select the clipboard icon next to Screenshot while a glyph frame is visible.
+Paste into a monospaced editor with wrapping off. Each cell contributes a
+character, including spaces for fully transparent cells. Unicode glyphs keep
+their original characters. Some fonts display wide characters across two
+columns. The text captures the grid before 3D movement. Use Screenshot to
+keep colors, camera angle and depth. Copy is disabled for solid and pixel
+output, stopped or unavailable frames, and crossfades.
+
+If clipboard access fails, press **⌘C** or **Ctrl+C** in the preselected
+text dialog. Escape closes the dialog and returns focus to Copy.
+
+### Interactive 3D cells
+
+Start with **Space / Motion → 3D touch → View only**. Bright cells stand
+higher. Adjust **Cell depth**, choose **Columns** or **Floating tiles** and
+try **Auto orbit** for a slow camera move. Select an effect in the same menu
+and set its strength with **Touch power**. The preview controls the audience
+view. Choose **Off** to return to the original picture.
+
+| Effect | Live action |
+| --- | --- |
+| Hole | Hover to swirl nearby cells. Click to pull the whole picture in and burst back out. |
+| Bump | Move over the grid to raise a mound, or tap to pulse it. |
+| Repel | Push cells away from the pointer, or tap for a short shove. |
+| Ripple | Click to send a wave across the grid. |
+| Blast | Click to toss nearby cells into the air. They tumble, land and slide home. |
+| Melt | Click to make dark cells drip down and reform while brighter cells hold their position. |
+
+A new click or tap replaces the current gesture, including during a preset
+transition. **Trigger at center** works
+without a pointer. Drag to orbit, Shift-drag or right-drag to pan, and scroll
+or pinch to zoom. With the preview focused, use arrows to orbit, Shift +
+arrows to pan, **+** and **−** to zoom, **Home** to reset the view and
+**Enter** or **Space** to trigger the center. **Freeze scene** holds the
+motion while video continues. **Reset scene / trails** also clears the
+gesture and centers the camera.
+
+The 3D controls stay with you when changing presets. Pointer coordinates and
+camera position last only for the session. If performance drops, reduce
+Columns or switch off 3D touch. Canvas uses a simpler projection.
+
 ### Presets and Live Controls
 
 - Built-in read-only visual presets, including extreme looks such as Neon
@@ -124,7 +215,7 @@ NDI® is a registered trademark of Vizrt NDI AB. [About NDI](https://ndi.video/)
 - Twenty-three read-only character presets adapted from
   [ascii.today](https://ascii.today/), including Broadway KB, Computer, Doom,
   Ghost, Modular, Standard, Univers, and Doh. The complete credited pack is in
-  [ascii.today Character Presets](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/ASCII_TODAY_PRESETS.md).
+  [ascii.today Character Presets](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/ASCII_TODAY_PRESETS.md).
 - Built-in and My Presets are shown as separate, independently alphabetized
   sections with a live name search. The prior Point & Click Default display
   name is now the more descriptive Dense Color ASCII; its stable preset id is
@@ -211,6 +302,9 @@ They do not include those artists' images or authored scene animations.
 
 - Pop Out creates a separate output window intended for a projector, capture
   card, or secondary display.
+- Pop Out fits the entire rendered frame in the display. A different display
+  aspect ratio leaves margins above and below or on the sides. Video audio
+  plays once from the main window.
 - The main control window remains visible and interactive.
 - The desktop output window is native, not a second heavyweight duplicated UI
   surface.
@@ -260,7 +354,7 @@ and requires a manually captured and verified hardware profile.
   in the background whenever the production app opens. A current or offline
   check is silent; when a newer release exists, the top-bar Update control shows
   it. If upgrading from 0.9.6 or 0.9.7, see the
-  [legacy updater recovery notes](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md#upgrading-from-096-or-097).
+  [legacy updater recovery notes](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md#upgrading-from-096-or-097).
 - The same Update control remains available for a manual recheck. Downloading,
   installation, and relaunch remain explicitly user initiated.
 - The Reports control remains visible when no crash reports are pending so the
@@ -278,8 +372,8 @@ and requires a manually captured and verified hardware profile.
 - Normal development commands use the visibly separate `ASCII VJ Remix Dev`
   app and `com.asciline.remix.dev` bundle identifier. Development builds cannot
   replace or inherit privacy grants from the production app.
-- Intentional internet paths are limited to the updater check/download flow and
-  production-only reviewed/sanitized crash report submission. User-enabled NDI
+- Internet access covers updates, reviewed production crash reports and
+  [YouTube downloads](/docs/overview/features/#youtube-queue) on request. User-enabled NDI
   discovery and video sharing use the LAN.
 - Crash report submission goes through the Rust desktop layer to the
   `https://crash.dustwave.xyz` Cloudflare Worker relay. The webview does not get
@@ -295,7 +389,7 @@ connection label, and the buffer counter are not exposed in the normal Source
 UI.
 
 The initial hardware setup and complete controller map live in
-[UC-33e and mioXC guide](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/MIDI_UC33E.md).
+[UC-33e and mioXC guide](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md).
 
 ## Spatial visuals and trails (1.1.0)
 
@@ -308,7 +402,7 @@ Reselecting a built-in preset restores Flat Media. Saved custom presets retain
 their chosen mode, and existing saved settings are not migrated.
 Version 1.1.0 is available in [GitHub Releases](https://github.com/aindaco1/ascii-vj-remix/releases/tag/v1.1.0)
 and through the production in-app updater. See the
-[release record](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.1.0.md#published-artifacts-and-acceptance)
+[release record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.1.0.md#published-artifacts-and-acceptance)
 for installer/updater validation and remaining physical-platform checks.
 
 | Preset | Optional Visual mode | Scene after opting in |
@@ -431,4 +525,4 @@ For preview recovery and fallback behavior, see [Rendering Engine: Backend Selec
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [docs/USER_GUIDE.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md)
+- [docs/USER_GUIDE.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md)

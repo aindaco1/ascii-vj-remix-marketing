@@ -20,7 +20,7 @@ El perfil de riesgo de ASCII VJ Remix es una aplicación de escritorio Tauri loc
 
 - Mantenga la aplicación empaquetada localmente primero y fuera de línea de forma predeterminada.
 - No agregue CDN, fuentes alojadas, códecs alojados, telemetría, renderizadores alojados ni descargas de dependencias de tiempo de ejecución.
-- Considera el actualizador de GitHub Releases y el sistema de informes de fallos exclusivo de producción como las conexiones intencionales a internet durante la ejecución; NDI usa la LAN cuando se activa expresamente.
+- Las compilaciones estándar usan internet para las actualizaciones y el envío de informes de fallos en producción. La cola de YouTube también puede descargar grabaciones a petición del usuario. NDI usa la red local cuando el usuario lo activa.
 - Mantén locales los archivos multimedia y el análisis de audio, salvo que el usuario active una salida de video compartida.
 - Requerir una selección explícita del usuario antes de leer un archivo local.
 - Mantenga las capacidades de Tauri limitadas y específicas de ventana.
@@ -42,6 +42,8 @@ El perfil de riesgo de ASCII VJ Remix es una aplicación de escritorio Tauri loc
 |Audio de micrófono/entrada|Proveedores de audio web y Tauri nativos|Medio|Requiere permiso de privacidad del sistema operativo. Las funciones de análisis están limitadas.|
 |Audio del sistema/pantalla|El navegador muestra audio cuando está presente; proveedores de escritorio nativos donde estén disponibles|Medio|Los permisos de la plataforma varían. No amplíe la captura más allá de las necesidades de funciones.|
 |Preajustes/configuraciones|Almacenamiento del navegador local, IndexedDB, JSON importado/exportado|Bajo a Medio|Datos escritos por el usuario. Validar las importaciones antes de aplicar.|
+|Copy as ASCII text (copiar como texto ASCII)|Escritura explícita de texto sin formato desde la vista web|Bajo|Una cuadrícula de glifos por acción. No se pide permiso para leer el portapapeles ni se hacen capturas en segundo plano. Excluye el texto de los informes.|
+|Cola de YouTube|Comando `youtube_media` exclusivo de la ventana principal|Alto|La identidad de la aplicación debe coincidir con la fijada al compilar y el paquete debe incluir todas las herramientas auxiliares. Rust valida los identificadores tipados, construye las URL de YouTube y fija todos los argumentos. No se usan credenciales del navegador, configuraciones del usuario, actualizaciones remotas de las herramientas ni nuevos orígenes para la vista web. La herramienta se conecta a servidores externos y procesa medios de fuentes no confiables.|
 |Capturas de pantalla|Escritor de escritorio Rust solo para ventana principal|Medio|Acepta solo bytes PNG delimitados, crea un archivo único y no devuelve ninguna ruta. No hay un alcance amplio del sistema de archivos ni un cuadro de diálogo para guardar.|
 |Ventana de salida|Ventana de salida Tauri con permisos mínimos|Medio|No debe exponer la selección de medios, el sistema de archivos, el actualizador ni las API de comandos amplios.|
 |Comandos Tauri|`src-tauri/src/lib.rs` más archivos de capacidad|Alto|Trate cada comando como un límite de seguridad. Validar entradas en Rust.|
@@ -99,7 +101,7 @@ Al agregar un comando Tauri:
 
 Los informes de fallas se aceptan por preferencia y son solo de producción para el envío de la red. Las compilaciones de depuración/desarrollo pueden capturar informes locales para realizar pruebas, pero Rust se niega a enviarlos.
 
-El relay compartido también tiene adaptadores con activación independiente para Podcast Visualizer, MKV Magic, Auto Subtitle, CutNotes, Road Notice, Paper y Record. Cada uno mantiene un esquema acotado de campos permitidos y un repositorio de destino fijo, y reutiliza la agregación serializada de incidencias. No amplían los datos admitidos por los informes de ASCII VJ. La [guía del relay](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/crash-relay/README.md) define los esquemas de cada ruta, la evidencia de despliegue y los límites de deduplicación; la [guía de migración](/es/docs/development/shared-desktop-services/) documenta los paquetes compartidos y los cambios posteriores a la última versión de escritorio.
+El relay compartido también tiene adaptadores con activación independiente para Podcast Visualizer, MKV Magic, Auto Subtitle, CutNotes, Road Notice, Paper y Record. Cada uno mantiene un esquema acotado de campos permitidos y un repositorio de destino fijo, y reutiliza la agregación serializada de incidencias. No amplían los datos admitidos por los informes de ASCII VJ. La [guía del relay](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/crash-relay/README.md) define los esquemas de cada ruta, la evidencia de despliegue y los límites de deduplicación; la [guía de migración](/es/docs/development/shared-desktop-services/) documenta los paquetes compartidos y los cambios posteriores a la última versión de escritorio.
 
 El adaptador de MKV Magic usa una entrada con activación independiente y una página de revisión del mismo origen en el navegador. Solo una acción explícita de Send envía la proyección de campos permitidos, limitada a 4 KiB; no se aceptan registros sin filtrar, medios, mensajes arbitrarios, credenciales ni incidentes completos de fallo. La página elimina los datos del fragmento antes de renderizar y usa CSP con nonce, no-referrer y no-store. Comparte la agregación serializada y el escritor de GitHub, pero no el código de la aplicación ni los permisos de escritorio. La app principal de MKV sigue sin permisos de red. El acceso al repositorio y las pruebas sintéticas sobre el despliegue se validan por separado; consulta la guía del relay para la retención y reversión.
 
@@ -147,6 +149,8 @@ El canario de aceptación de producción opcional está codificado y se niega a 
 <a id="local-media-and-file-access"></a>
 
 ## Acceso a archivos y medios locales
+
+La cola de YouTube usa un único proceso de trabajo que se puede cancelar. Guarda las descargas en un directorio privado de la caché de la aplicación, inspecciona cada MP4 completo y lo registra como cualquier otro medio. La limpieza de la caché protege el clip actual y el siguiente. Los nombres de los archivos completos incluyen los identificadores de los videos. Para eliminarlos, cambia de fuente y pulsa **Clear cache**. Si falta un códec en la vista web, un lector independiente procesa las solicitudes en serie y solo acepta identificadores registrados en la caché e índices de bloque enteros sin signo. Usa el FFmpeg incluido para devolver hasta cuatro segundos de audio PCM estéreo por lectura. Leer audio no cancela la precarga. Los comandos auxiliares borran la ruta de búsqueda heredada, ignoran los complementos y la configuración local y desactivan la descarga remota del solucionador. En Windows, Python se ejecuta de forma aislada, sin inicializar el módulo site ni escribir bytecode. Las DLL de Windows se contrastan con el inventario del paquete antes del empaquetado y después de la instalación.
 
 Los archivos personalizados deben permanecer detrás de la selección explícita del usuario.
 
@@ -196,7 +200,7 @@ Reglas de desarrollo:
 
 ## Actualizador y secretos de lanzamiento
 
-El actualizador es la ruta en línea intencional. Dice:
+El actualizador consulta el manifiesto público de la versión.
 
 ```text
 https://github.com/aindaco1/ascii-vj-remix/releases/latest/download/latest.json
@@ -344,7 +348,7 @@ La procedencia del runtime y los avisos incluidos se encuentran en `src-tauri/re
 
 ### Piloto opcional de licencias privadas
 
-Un piloto de macOS configurado explícitamente añade activación de claves exclusivamente en Rust y actualizaciones firmadas autenticadas mediante bearer. Su endpoint se fija durante la compilación; las versiones de distribución requieren HTTPS. Solo las compilaciones de depuración aceptan HTTP de loopback. Keychain guarda el token de instalación asociado al servicio; nunca se almacena en JavaScript ni en URLs. Las consultas de estado y actualizaciones suprimen los avisos de Keychain; la activación es una acción explícita. Tanto el cliente de activación como el de actualización rechazan redirecciones, y las URLs de actualización deben permanecer en el origen del servicio fijado. El verificador de firmas existente de Tauri sigue siendo obligatorio. El renderizado y el uso de la aplicación instalada no dependen de la cobertura ni de la conectividad. La configuración de distribución predeterminada sigue usando el canal público. Consulta el [piloto de actualizaciones privadas](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/proposals/software-licensing-pilot.md) para conocer sus límites y las verificaciones pendientes.
+Un piloto de macOS configurado explícitamente añade activación de claves exclusivamente en Rust y actualizaciones firmadas autenticadas mediante bearer. Su endpoint se fija durante la compilación; las versiones de distribución requieren HTTPS. Solo las compilaciones de depuración aceptan HTTP de loopback. Keychain guarda el token de instalación asociado al servicio; nunca se almacena en JavaScript ni en URLs. Las consultas de estado y actualizaciones suprimen los avisos de Keychain; la activación es una acción explícita. Tanto el cliente de activación como el de actualización rechazan redirecciones, y las URLs de actualización deben permanecer en el origen del servicio fijado. El verificador de firmas existente de Tauri sigue siendo obligatorio. El renderizado y el uso de la aplicación instalada no dependen de la cobertura ni de la conectividad. La configuración de distribución predeterminada sigue usando el canal público. Consulta el [piloto de actualizaciones privadas](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/proposals/software-licensing-pilot.md) para conocer sus límites y las verificaciones pendientes.
 
 
 <a id="source-material"></a>
@@ -352,4 +356,4 @@ Un piloto de macOS configurado explícitamente añade activación de claves excl
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [docs/SECURITY.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/SECURITY.md)
+- [docs/SECURITY.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/SECURITY.md)

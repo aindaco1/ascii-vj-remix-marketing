@@ -39,8 +39,7 @@ candidate notice on every developer page, and a separate upcoming section in
 Release Baseline. This supports a candidate branch before it merges to `main`.
 By default, the release badge and download links use the newest dated changelog
 entry. `_data/release_target.yml` can select a version for owner-requested launch
-copy before that entry is dated. No override is active: the current baseline is
-the dated 1.3.4 release. For an explicitly requested future launch override,
+copy before that entry is dated. For an explicitly requested future launch override,
 leave the publication date empty until the source provides it. This presentation
 setting does not alter upstream evidence or mark desktop validation complete.
 Remove it when the source dates the release. The importer also normalizes the
@@ -54,6 +53,7 @@ The [public Source Map](../reference/source-map.md) documents the imported files
   hardware, and thermal guidance. Full usage, permissions, privacy, and
   troubleshooting remain linked upstream, along with the README's install steps.
 - `docs/CONTRIBUTORS.md` supplies Quickstart and local development procedures.
+  Quickstart links to the optional YouTube Dev build in Contributing.
   The complete npm script catalog is generated from `package.json` in Commands.
 - `src-tauri/tests/tls_trust.rs` supplies the opt-in TLS acceptance guidance in
   Commands, including its public network requests and strict rejection assertion.
@@ -91,8 +91,9 @@ English paragraph or table cell. Add an entry when wording changes or a technica
 translation needs correction; generated Spanish pages are overwritten on rerun.
 For source links, reviewed keys may use `/blob/main/` or `/tree/main/`. The
 translator reuses that prose for pinned commit URLs while restoring the exact
-English source links; reviewed translations take precedence over cached service
-results. Retain app labels such as Video I/O, NDI Out and Syphon Out.
+English source links. Reviewed translations take precedence over cached service
+results. Standalone inline code, including command cells, passes through unchanged.
+Retain app labels such as Video I/O, 3D touch and Copy as ASCII text.
 
 The translation step uses the site's bundled Kramdown engine through
 `scripts/docs_heading_ids.rb`. It retains Spanish heading IDs and adds English
@@ -153,16 +154,10 @@ It derives macOS DMG, Windows installer, and Linux AppImage URLs from
 Mobile and unknown platforms use that version's GitHub release page. The performance
 audit checks both homepages and the generated artifact URLs.
 
-Both homepages present 1.3.4 as an NDI runtime update to 6.4.0. Preview recovery
-remains documented in the developer guides and release notes.
-The developer guides also retain the intervening 1.3.3 distribution notices,
-corresponding-source checks and explicitly opt-in macOS licensing pilot. The
-public release keeps its free updater and offline rendering; draft paid
-distribution proposals remain linked upstream. Native video sharing remains a
-feature introduced in 1.3.0, and historical playback and TLS fixes remain
-documented in their owning guides and the changelog. Built-in Looks highlights the range of
-presets and visual options, without release-specific accent recipes or WTF
-probabilities. Keep both languages, metadata, support priorities and release
-audits aligned when advancing the version. The macOS DMG, Windows EXE, Linux
-AppImage and release-page URLs use the selected version. Verify those targets
-against published assets and check the deployed website after each release.
+Keep both homepages, their metadata, support priorities and release audits
+aligned. Link to the relevant Feature Set sections for controls and limits.
+Keep technical fixes in the developer guides and release notes. Built-in Looks
+covers the preset range and customization. Leave recipes and WTF probabilities
+in the guides. Keep pilot builds and draft proposals distinct from public terms.
+Verify the download targets against published assets and check the deployed
+website after each release.

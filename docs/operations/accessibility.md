@@ -111,7 +111,11 @@ Minimum keyboard behavior:
 - Enter/Space activates buttons and toggles.
 - Arrow keys operate sliders and native selects.
 - Escape closes transient menus, popovers, and dialogs.
-- Focus is not trapped in the preview/output canvas.
+- Focus is not trapped in the preview/output canvas. When 3D touch is on,
+  the preview is a tab stop with arrow-key movement and a center trigger.
+  See [keyboard controls](/docs/overview/features/#interactive-3d-cells).
+- The Copy control has an accessible name and live status. Denied writes
+  open a selected read-only field. Escape returns focus to the invoking button.
 - Opening and closing Pop Out does not steal focus permanently from the main
   controls.
 
@@ -210,4 +214,4 @@ and focus requirements.
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [docs/ACCESSIBILITY.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/ACCESSIBILITY.md)
+- [docs/ACCESSIBILITY.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/ACCESSIBILITY.md)

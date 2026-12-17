@@ -23,26 +23,48 @@ Esta página describe la línea base de funciones ASCII VJ Remix actual para des
 - Imagen de demostración incorporada, utilizada como fuente de inicio predeterminada.
 - H.264/MP4 Demo Video integrado en macOS y Windows, con un recurso VP8/WebM coincidente seleccionado en instalaciones limpias de Linux.
 - Archivos de imagen y vídeo locales seleccionados por el usuario.
-- Soporte de selección MKV en el selector de archivos del escritorio. Si la vista web de la plataforma no puede decodificar la demostración integrada o un video seleccionado, la aplicación de escritorio lo vuelve a intentar a través de la ruta FFmpeg incluida.
+- [Cola de YouTube](/es/docs/overview/features/#youtube-queue) en las versiones de escritorio.
+- El selector de archivos de escritorio admite MKV. Si la vista web del sistema no puede decodificar el video de demostración o el archivo seleccionado, la aplicación vuelve a intentarlo con el FFmpeg incluido. Target FPS controla la velocidad de renderizado. El clip tiene su propio reloj. Con Loop desactivado, el último fotograma queda en pantalla.
 - Entrada de cámara web/cámara local.
 - Múltiples cámaras simultáneas cuando el sistema operativo y el tiempo de ejecución del escritorio lo permitan.
 - Diseños del mezclador de cámaras: cuadrícula, fila dividida, pila e imagen en imagen.
 - Los controles de la cámara aparecen directamente debajo del panel Fuente mientras la Cámara está activa.
 - Los archivos multimedia y los fotogramas de cámara permanecen locales salvo que actives expresamente una salida de video compartida.
 
+<a id="video-playback"></a>
+
+### Reproducción de video
+
+Pulsa **Pause** en **Source** para mantener el fotograma actual y silenciar el audio del video. **Play** reanuda la reproducción desde ese punto. El renderizador y los efectos visuales siguen funcionando, incluso en Pop Out. El botón principal **Stop** sigue deteniendo el renderizador.
+
+**Mute**, **Unmute** y el control de volumen ajustan el sonido del video. Encontrarás los mismos ajustes en **Playback**. Audio Reactivity controla cómo responden los efectos visuales al sonido. Los archivos locales que recurren a la decodificación de fotogramas sin procesar con FFmpeg muestran **No audio**. Para ese caso, la cola de YouTube dispone de un decodificador de audio independiente y conserva los controles de volumen.
+
+<a id="youtube-queue"></a>
+
+### Cola de YouTube
+
+Abre **Source → YouTube**, pega un enlace y elige **Load and play**. Usa solo grabaciones que tengas permiso para descargar y remezclar. Consulta las [condiciones de YouTube](https://www.youtube.com/static?template=terms) sobre las restricciones de acceso automatizado y descarga. Los paquetes de escritorio para Mac con chip de Apple, Windows x64 y Linux x64 incluyen yt-dlp, su entorno de Python, el solucionador de JavaScript, Deno, FFmpeg y FFprobe. No necesitas instalar herramientas adicionales ni descargarlas al abrir la aplicación por primera vez. Para cargar grabaciones nuevas necesitas un sistema operativo compatible y conexión a internet.
+
+- El enlace de un video, un Short o youtu.be carga una grabación. El enlace de una lista de reproducción o de un video con `list=` carga la lista. Para un canal, usa el enlace con `/@handle` o `/channel/UC…`. Remix lee hasta 100 entradas de la lista o de la pestaña Videos del canal.
+- Una barra en movimiento en la cola y en el panel Source indica que la carga sigue en curso. La primera grabación se descarga antes de empezar a reproducirse. Remix selecciona archivos MP4 de hasta 720p y admite clips de hasta 512 MiB. Mientras se reproduce uno, se descarga el siguiente. **Next ready** indica que ya puedes cambiar de clip sin esperar a que termine la descarga. Con archivos grandes o redes lentas puede haber una pausa entre clips.
+- YouTube empieza con el sonido activado al volumen actual. Si silencias YouTube, Remix recuerda tu elección durante la sesión. Al volver a los medios locales, se restaura su ajuste de silencio. Si la reproducción automática empieza sin sonido, elige **Unmute**.
+- Usa **Prev** y **Next** o haz clic en el indicador de posición entre ambos para elegir un clip. **Shuffle next** cambia al azar el orden de los próximos clips. **Loop** repite un video o vuelve al principio de la cola. Las listas de presets funcionan de forma independiente.
+- **Cancel loading** detiene las operaciones pendientes. Si un clip no está disponible, elige otra fila. No se admiten transmisiones en vivo, inicio de sesión ni videos privados. YouTube también puede limitar el acceso a videos públicos.
+- La cola dura una sesión. Remix conserva en la caché local hasta ocho grabaciones completas con un máximo total de 1 GiB. **Clear cache** conserva el clip actual. Para borrar todo, cambia primero de fuente.
+
 <a id="native-video-sharing"></a>
 
 ### Compartir video nativo
 
-Añadido en 1.3.0; consulta el [registro de la versión](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.3.0.md).
+Añadido en 1.3.0; consulta el [registro de la versión](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.0.md).
 
-Selecciona **NDI® Input** o **Syphon Input** en Source y elige un emisor descubierto en **Video I/O**. Refresh repite el descubrimiento. Solo se selecciona una fuente de transporte a la vez; los presets y WTF conservan esa fuente. Syphon solo está disponible en macOS. NDI encuentra emisores en la red local; su visibilidad depende de la configuración del emisor y los permisos de red y firewall. En Linux, instala las bibliotecas Avahi y mantén su servicio en ejecución; consulta el [descubrimiento NDI en Linux](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md#linux-ndi-sources-do-not-appear).
+Selecciona **NDI® Input** o **Syphon Input** en Source y elige un emisor descubierto en **Video I/O**. Refresh repite el descubrimiento. Solo se selecciona una fuente de transporte a la vez; los presets y WTF conservan esa fuente. Syphon solo está disponible en macOS. NDI encuentra emisores en la red local; su visibilidad depende de la configuración del emisor y los permisos de red y firewall. En Linux, instala las bibliotecas Avahi y mantén su servicio en ejecución; consulta el [descubrimiento NDI en Linux](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md#linux-ndi-sources-do-not-appear).
 
 Activa **NDI Out**, **Syphon Out** o ambas para compartir los visuales terminados. Define el nombre de salida y el formato 720p/1080p a 30/60 fps. Pop Out puede funcionar al mismo tiempo; cerrar su ventana no desactiva ninguna salida compartida. Los interruptores de salida y las conexiones de entrada en vivo se restablecen al iniciar la app; el nombre y el formato se conservan. Desactivar todas las salidas compartidas y seleccionar una fuente multimedia normal libera las sesiones de transporte.
 
 El alfa de la fuente se conserva cuando la aplicación receptora lo admite. El negro opaco sigue siendo opaco. Los fondos de glifos planos siguen la cobertura de la fuente; las escenas espaciales pueden generar su propio fondo visible y el desplazamiento o la retroalimentación pueden mover o ampliar la cobertura. Una entrada desconectada conserva brevemente su último fotograma y luego envía un fotograma transparente mientras intenta reconectarse. Un emisor con nombre único puede reconectarse tras reiniciarse; los emisores renombrados que no se puedan identificar de forma inequívoca deben seleccionarse de nuevo.
 
-Estos transportes solo llevan video. Usa los controles independientes de Audio Reactivity para el audio de micrófono, sistema o archivo. La salida NDI High Bandwidth está implementada; la compatibilidad con HX2/HX3 y dispositivos queda pendiente de la matriz de interoperabilidad publicada. El ajuste 1080p60 es un objetivo, no una garantía para todos los presets y equipos. Consulta la [matriz probada y la aceptación pendiente](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.3.0.md).
+Estos transportes solo llevan video. Usa los controles independientes de Audio Reactivity para el audio de micrófono, sistema o archivo. La salida NDI High Bandwidth está implementada; la compatibilidad con HX2/HX3 y dispositivos queda pendiente de la matriz de interoperabilidad publicada. El ajuste 1080p60 es un objetivo, no una garantía para todos los presets y equipos. Consulta la [matriz probada y la aceptación pendiente](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.0.md).
 
 NDI® es una marca registrada de Vizrt NDI AB. [Acerca de NDI](https://ndi.video/).
 
@@ -68,6 +90,33 @@ NDI® es una marca registrada de Vizrt NDI AB. [Acerca de NDI](https://ndi.video
 - **Color → Bright output** empieza desactivado. Actívelo para iluminar tomas oscuras; se conserva cualquier elección guardada. Eleva los colores oscuros antes de seleccionar los glifos, de modo que las cámaras, imágenes y videos con poca luz producen colores más brillantes y glifos más densos. La elección se conserva al reiniciar, cambiar de preset, reproducir listas o usar WTF. Déjelo desactivado para mantener la respuesta de color original; los controles Brightness y Gamma siguen funcionando. El negro puro permanece negro. Con una paleta, se iluminan los colores resultantes sin alterar su tabla de búsqueda ni los rangos de los ciclos de color; los glifos de color fijo mantienen el color elegido.
 - La superposición de estadísticas está habilitada de forma predeterminada y sigue siendo controlada por el usuario.
 
+<a id="copy-as-ascii-text"></a>
+
+### Copy as ASCII text (copiar como texto ASCII)
+
+Cuando veas un fotograma de glifos, pulsa el icono del portapapeles junto a Screenshot. Pega el texto en un editor con fuente monoespaciada y desactiva el ajuste automático de línea. Cada celda aporta un carácter. Las celdas totalmente transparentes se convierten en espacios y los glifos Unicode conservan sus caracteres originales. Algunas fuentes muestran los caracteres anchos en dos columnas. El texto refleja la cuadrícula antes del movimiento 3D. Usa Screenshot para conservar los colores, el ángulo de la cámara y la profundidad. Copy se desactiva en los modos de color sólido y píxeles, cuando el renderizador está detenido o no hay un fotograma disponible y durante los fundidos entre presets.
+
+Si falla el acceso al portapapeles, pulsa **⌘C** o **Ctrl+C** en el diálogo que aparece con el texto seleccionado. Escape cierra el diálogo y devuelve el foco a Copy.
+
+<a id="interactive-3d-cells"></a>
+
+### Celdas 3D interactivas
+
+Empieza en **Space / Motion → 3D touch → View only**. Las celdas más brillantes se elevan más. Ajusta **Cell depth**, elige **Columns** o **Floating tiles** y prueba **Auto orbit** para que la cámara gire lentamente. Selecciona un efecto en el mismo menú y regula su intensidad con **Touch power**. La vista previa controla lo que ve el público. Elige **Off** para volver a la imagen original.
+
+|Efecto|Cómo activarlo en vivo|
+| --- | --- |
+|Hole|Pasa el puntero para formar un remolino con las celdas cercanas. Haz clic para atraer toda la imagen hacia ese punto y hacer que vuelva a expandirse de golpe.|
+|Bump|Mueve el puntero sobre la cuadrícula para levantar un montículo o toca la imagen para darle un impulso.|
+|Repel|Mueve el puntero para apartar las celdas o toca la imagen para darles un empujón breve.|
+|Ripple|Haz clic para enviar una onda a través de la cuadrícula.|
+|Blast|Haz clic para lanzar al aire las celdas cercanas. Dan vueltas, caen y se deslizan hasta su posición original.|
+|Melt|Haz clic para que las celdas oscuras goteen y se recompongan mientras las más brillantes permanecen en su sitio.|
+
+Cada clic o toque sustituye el gesto anterior, incluso durante una transición entre presets. **Trigger at center** activa el efecto en el centro sin usar el puntero. Arrastra para girar la cámara, arrastra con Mayús o con el botón derecho para desplazarla y usa la rueda del mouse o el gesto de pinza para ajustar el zoom. Con el foco en la vista previa, usa las flechas para girar la cámara, Mayús y las flechas para desplazarla, **+** y **−** para ajustar el zoom, **Inicio** para restablecer la vista y **Enter** o la **barra espaciadora** para activar el efecto en el centro. **Freeze scene** congela el movimiento mientras el video sigue reproduciéndose. **Reset scene / trails** también borra el gesto y centra la cámara.
+
+Los controles 3D conservan sus ajustes al cambiar de preset. Las coordenadas del puntero y la posición de la cámara solo se conservan durante la sesión. Si baja el rendimiento, reduce el valor de Columns o desactiva 3D touch. Canvas usa una proyección más sencilla.
+
 <a id="presets-and-live-controls"></a>
 
 ### Presets y controles en vivo
@@ -77,7 +126,7 @@ NDI® es una marca registrada de Vizrt NDI AB. [Acerca de NDI](https://ndi.video
 - ASCII World Mint aplica glifos de líneas de color menta con un jitter suave sobre un fondo verde azulado oscuro a la imagen, el video o la cámara seleccionados. Está inspirado en [ASCII World de yeahpython](https://yeahpython.github.io/game/game.html).
 - ASCII City Nightshift usa un fondo casi negro, luces ámbar y verde salvia, y caracteres densos de terminal con jitter. Está inspirado en [ASCII City de tweakyourpc](https://tweakyourpc.github.io/ascii-city/). Ambos presets animan las imágenes fijas incluso con la reactividad al audio desactivada.
 - Classic Camera ASCII es el valor predeterminado para un perfil limpio. Los perfiles persistentes existentes mantienen su configuración visual en lugar de restablecerse silenciosamente. La opción visual de perfil limpio no anula la preferencia global de renderizado automático; Los ajustes preestablecidos sin un backend de compatibilidad explícito utilizan WebGPU/WebGL2 cuando el tiempo de ejecución los admite.
-- Veintitrés ajustes preestablecidos de caracteres de solo lectura adaptados de [ascii.today](https://ascii.today/), incluidos Broadway KB, Computer, Doom, Ghost, Modular, Standard, Univers y Doh. El paquete acreditado completo se encuentra en [ascii.today Character Presets](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/ASCII_TODAY_PRESETS.md).
+- Veintitrés ajustes preestablecidos de caracteres de solo lectura adaptados de [ascii.today](https://ascii.today/), incluidos Broadway KB, Computer, Doom, Ghost, Modular, Standard, Univers y Doh. El paquete acreditado completo se encuentra en [ascii.today Character Presets](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/ASCII_TODAY_PRESETS.md).
 - Built-in y My Presets se muestran como secciones separadas, ordenadas alfabéticamente de forma independiente con una búsqueda de nombre en vivo. El nombre anterior Point & Click Default ahora se muestra como Dense Color ASCII; su identificación preestablecida estable no cambia.
 - El conjunto de caracteres, la familia de fuentes, la paleta y otras selecciones comparten la misma geometría de control, por lo que el ajuste ASCII tradicional permanece alineado en la densa barra lateral.
 - Los controles de paleta, mapeo, tramado ordenado, rampa de glifos y color de glifos se pueden ajustar y guardar de forma independiente a través del esquema visual preestablecido existente.
@@ -124,6 +173,7 @@ Estos looks originales están inspirados en [Mark Ferrari](https://www.markferra
 ### Pop Out y pantallas externas
 
 - Pop Out crea una ventana de salida separada destinada a un proyector, una tarjeta de captura o una pantalla secundaria.
+- Pop Out ajusta el fotograma completo a la pantalla. Si la relación de aspecto es distinta, quedan márgenes arriba y abajo o a los lados. El audio del video se reproduce una sola vez desde la ventana principal.
 - La ventana de control principal permanece visible e interactiva.
 - La ventana de salida del escritorio es nativa, no una segunda superficie de interfaz de usuario duplicada y pesada.
 - La selección de visualización de salida persiste cuando Tauri puede enumerar visualizaciones.
@@ -155,12 +205,12 @@ MIDI sigue siendo experimental. Pasan las pruebas de mapeo automatizado, segurid
 - La aplicación utiliza capacidades Tauri limitadas divididas por ventana:
   - La ventana de control principal puede abrir medios seleccionados y administrar la salida.
   - La ventana de salida tiene una superficie de comando mínima.
-- La aplicación de producción verifica los metadatos de las publicaciones GitHub para los paquetes de actualización firmados una vez en segundo plano cada vez que se abre la aplicación de producción. Una verificación actual o fuera de línea es silenciosa; cuando existe una versión más reciente, el control Update de la barra superior la muestra. Si actualiza desde 0.9.6 o 0.9.7, consulte las [notas de recuperación del actualizador heredado](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md#upgrading-from-096-or-097).
+- La aplicación de producción verifica los metadatos de las publicaciones GitHub para los paquetes de actualización firmados una vez en segundo plano cada vez que se abre la aplicación de producción. Una verificación actual o fuera de línea es silenciosa; cuando existe una versión más reciente, el control Update de la barra superior la muestra. Si actualiza desde 0.9.6 o 0.9.7, consulte las [notas de recuperación del actualizador heredado](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md#upgrading-from-096-or-097).
 - El mismo control Update permanece disponible para una nueva verificación manual. La descarga, la instalación y el reinicio siguen siendo iniciados explícitamente por el usuario.
 - El control Reports permanece visible aunque no haya informes de fallos pendientes, para que las preferencias `ask`, `always` y `off` siempre sean accesibles. El contador y la advertencia aparecen solo después de capturar un informe acotado y sin datos privados. El mismo diálogo permite capturar un diagnóstico manual del estado actual con una descripción opcional del problema; usa el esquema y la cola de informes existentes, sin adjuntar registros arbitrarios de la aplicación. Las compilaciones de desarrollo conservan los informes en el equipo para revisarlos y mantienen Send desactivado; solo puede enviarlos una compilación de lanzamiento con el identificador de producción. Se eliminan de la cola los informes antiguos de micrófono no disponible, ya que un dispositivo ausente o desconectado es un estado normal del hardware.
 - Los artefactos públicos macOS están firmados con ID de desarrollador, notariados, grapados y validados por Gatekeeper. Los artefactos Windows actuales son vistas previas sin firmar.
 - Los comandos de desarrollo normales utilizan la aplicación `ASCII VJ Remix Dev` visiblemente separada y el identificador de paquete `com.asciline.remix.dev`. Las compilaciones de desarrollo no pueden reemplazar ni heredar las concesiones de privacidad de la aplicación de producción.
-- Las conexiones intencionales a internet se limitan a la consulta y descarga de actualizaciones y al envío de informes de fallos revisados y depurados, exclusivo de producción. El descubrimiento NDI y las salidas de video compartidas que activa el usuario utilizan la LAN.
+- La aplicación usa internet para las actualizaciones, los informes de fallos revisados de la versión de producción y las [descargas de YouTube](/es/docs/overview/features/#youtube-queue) a petición del usuario. Al activar NDI, la detección de fuentes y el envío de video usan la red local.
 - El envío del informe de fallos pasa a través de la capa de escritorio Rust hasta el relé `https://crash.dustwave.xyz` Cloudflare Worker. La vista web no obtiene capacidad HTTP arbitraria y los medios seleccionados nunca se cargan. Las fallas del renderizador pueden adjuntar un resumen de evento limitado y desinfectado con un estado preestablecido/de fondo; No se adjuntan diagnósticos de medios locales ni registros arbitrarios.
 
 <a id="advanced-and-development-only-paths"></a>
@@ -169,13 +219,13 @@ MIDI sigue siendo experimental. Pasan las pruebas de mapeo automatizado, segurid
 
 La ruta de transmisión heredada ASCILINE y el código de sesión de transmisión Rust/FFmpeg son infraestructura de desarrollo. El modo de transmisión, el selector estático/transmisión, la etiqueta de conexión y el contador de búfer no están expuestos en la interfaz de usuario de origen normal.
 
-La configuración inicial del hardware y el mapa completo del controlador se encuentran en [UC-33e y mioXC Guide](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/MIDI_UC33E.md).
+La configuración inicial del hardware y el mapa completo del controlador se encuentran en [UC-33e y mioXC Guide](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md).
 
 <a id="spatial-visuals-and-trails-110"></a>
 
 ## Visuales espaciales y estelas (1.1.0)
 
-Todos los presets integrados empiezan en **Space / Motion → Visual mode → Flat media**, incluido Ashen Ruins. Aplican el tratamiento de color, glifos o celdas sólidas directamente al material de entrada. Ashen Ruins empieza con un aspecto monocromático claro de celdas sólidas. Los once presets nuevos siguen disponibles; sus ajustes de cámara y escena se cargan, pero solo se aplican al elegir manualmente un modo espacial. Volver a seleccionar un preset integrado restaura Flat Media. Los presets personalizados guardados conservan su modo y no se migran los ajustes existentes. La versión 1.1.0 está disponible en [GitHub Releases](https://github.com/aindaco1/ascii-vj-remix/releases/tag/v1.1.0) y mediante el actualizador de la aplicación de producción. Consulte el [registro de publicación](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.1.0.md#published-artifacts-and-acceptance) para conocer la validación de instaladores y actualizaciones y las comprobaciones físicas pendientes.
+Todos los presets integrados empiezan en **Space / Motion → Visual mode → Flat media**, incluido Ashen Ruins. Aplican el tratamiento de color, glifos o celdas sólidas directamente al material de entrada. Ashen Ruins empieza con un aspecto monocromático claro de celdas sólidas. Los once presets nuevos siguen disponibles; sus ajustes de cámara y escena se cargan, pero solo se aplican al elegir manualmente un modo espacial. Volver a seleccionar un preset integrado restaura Flat Media. Los presets personalizados guardados conservan su modo y no se migran los ajustes existentes. La versión 1.1.0 está disponible en [GitHub Releases](https://github.com/aindaco1/ascii-vj-remix/releases/tag/v1.1.0) y mediante el actualizador de la aplicación de producción. Consulte el [registro de publicación](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.1.0.md#published-artifacts-and-acceptance) para conocer la validación de instaladores y actualizaciones y las comprobaciones físicas pendientes.
 
 |Preset|Visual mode opcional|Escena al activarlo|
 | --- | --- | --- |
@@ -239,4 +289,4 @@ Para conocer la recuperación de la vista previa y el comportamiento de los rend
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [docs/USER_GUIDE.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md)
+- [docs/USER_GUIDE.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md)

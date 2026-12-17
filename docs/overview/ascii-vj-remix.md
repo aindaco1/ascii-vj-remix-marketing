@@ -7,7 +7,7 @@ parent: "Overview"
 
 # ASCII VJ Remix
 
-These sections follow the imported source snapshot. See the [Release Baseline](/docs/overview/changelog-baseline/) for **1.3.4** release notes. Product identity, requirements, and hardware guidance are selected directly from their canonical guides.
+These sections follow the imported source snapshot. See the [Release Baseline](/docs/overview/changelog-baseline/) for **1.4.0** release notes. Product identity, requirements, and hardware guidance are selected directly from their canonical guides.
 
 ## What This Project Is
 
@@ -122,13 +122,13 @@ On laptops:
 - Close Pop Out when you do not need a second output surface.
 - Prefer the built-in Demo Image or a single video when testing on battery.
 
-For installation, permissions, privacy, and troubleshooting, use the complete [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md).
+For installation, permissions, privacy, and troubleshooting, use the complete [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md).
 
 
 
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [README.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/README.md)
-- [docs/USER_GUIDE.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md)
-- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/CHANGELOG.md)
+- [README.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/README.md)
+- [docs/USER_GUIDE.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md)
+- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/CHANGELOG.md)

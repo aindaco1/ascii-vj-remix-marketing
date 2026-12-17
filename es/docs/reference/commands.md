@@ -67,7 +67,12 @@ Las rutas de dispositivos de medios agrupados se generalizan en esta referencia 
 |`npm run media:native-session-preview`|`node scripts/cargo_env.mjs run --manifest-path src-tauri/Cargo.toml --example native_session_preview --`|
 |`npm run media:pipeline-preview`|`node scripts/cargo_env.mjs run --manifest-path src-tauri/Cargo.toml --example pipeline_preview --`|
 |`npm run midi:probe`|`node scripts/cargo_env.mjs run --manifest-path src-tauri/Cargo.toml --example midi_probe --`|
-|`npm run smoke:static`|`npm run build && node scripts/smoke_static_pages.mjs && node scripts/smoke_video_playback.mjs`|
+|`npm run smoke:static`|`npm run build && node scripts/smoke_static_pages.mjs && npm run smoke:video-playback && npm run smoke:youtube`|
+|`npm run bundle:youtube:dev`|`npm run check:ffmpeg-release && node scripts/bundle_youtube.mjs && node scripts/test_youtube_package.mjs`|
+|`npm run bundle:youtube:ci`|`npm run check:ffmpeg-release && node scripts/bundle_youtube.mjs --stage-release && npm run tauri:build -- --ci && node scripts/check_tauri_bundle.mjs --profile release --expected-bundle-id com.asciline.remix && node scripts/test_youtube_package.mjs`|
+|`npm run smoke:youtube`|`node scripts/smoke_youtube.mjs`|
+|`npm run smoke:ascii-copy`|`node scripts/smoke_ascii_copy.mjs`|
+|`npm run smoke:touch`|`node scripts/smoke_touch.mjs`|
 |`npm run smoke:video-playback`|`node scripts/smoke_video_playback.mjs`|
 |`npm run smoke:native-output`|`node scripts/smoke_native_output_perf.mjs`|
 |`npm run smoke:ui-perf`|`node scripts/smoke_ui_perf.mjs`|
@@ -127,6 +132,7 @@ Las rutas de dispositivos de medios agrupados se generalizan en esta referencia 
 - Utilice controles específicos antes de las puertas de lanzamiento amplias durante el desarrollo.
 - Ejecute comprobaciones del renderizador después de cambiar las matemáticas compartidas, los ajustes preestablecidos, el comportamiento del backend, los adaptadores de origen, las transiciones, la modulación de audio o el comportamiento de Pop Out.
 - Ejecuta `npm run smoke:video-playback` después de cambiar los ajustes de reproducción o los parámetros que controlan los presets. Consulta [Pruebas: Respuesta al audio](/es/docs/operations/testing/#audio-response) para conocer la cobertura, las opciones de pruebas prolongadas con archivos locales y los límites de las pruebas con dispositivos de audio nativos.
+- Consulta las [pruebas de reproducción, copia y 3D](/es/docs/operations/testing/#14-playback-copy-and-3d-checks) para conocer los datos de prueba de la cola de YouTube y las comprobaciones del portapapeles y del renderizado interactivo.
 - Ejecute comprobaciones de escritorio/versión después de cambiar las capacidades de Tauri, la configuración del actualizador, la firma, los informes de fallos, la salida nativa o el empaquetado de la plataforma.
 - Antes de empaquetar, consulta [Avisos de distribución y código fuente correspondiente](/es/docs/operations/release/#distribution-notices-and-corresponding-source) para preparar los avisos, los archivos de código fuente y `npm run check:distribution`.
 - Mantenga los secretos y el material de firma fuera de fuentes comprometidas.
@@ -141,7 +147,7 @@ La versión 1.3.1 actualiza la confianza en certificados TLS para rechazar caden
 npm run test:tls
 ```
 
-La [prueba de aceptación TLS](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/src-tauri/tests/tls_trust.rs) usa las dependencias reqwest/rustls fijadas en el archivo de bloqueo de la app. Primero exige una respuesta HTTPS correcta de `https://example.com/` y luego el rechazo del certificado (`CertDistrusted`) para las 12 cadenas de prueba eMudhra divulgadas. Un tiempo de espera agotado, un error DNS u otro fallo de conexión no cuenta como rechazo del certificado.
+La [prueba de aceptación TLS](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/tests/tls_trust.rs) usa las dependencias reqwest/rustls fijadas en el archivo de bloqueo de la app. Primero exige una respuesta HTTPS correcta de `https://example.com/` y luego el rechazo del certificado (`CertDistrusted`) para las 12 cadenas de prueba eMudhra divulgadas. Un tiempo de espera agotado, un error DNS u otro fallo de conexión no cuenta como rechazo del certificado.
 
 Esta prueba contacta con servidores públicos y se omite en la ejecución habitual de pruebas de Rust; invócala explícitamente al validar cambios en las dependencias TLS. No demuestra aceptación de la app instalada, del actualizador ni de plataformas físicas.
 
@@ -152,8 +158,8 @@ Esta prueba contacta con servidores públicos y se omite en la ejecución habitu
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [package.json](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/package.json)
-- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/CONTRIBUTORS.md)
-- [docs/TESTING.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/TESTING.md)
-- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/CHANGELOG.md)
-- [src-tauri/tests/tls_trust.rs](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/src-tauri/tests/tls_trust.rs)
+- [package.json](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/package.json)
+- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/CONTRIBUTORS.md)
+- [docs/TESTING.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/TESTING.md)
+- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/CHANGELOG.md)
+- [src-tauri/tests/tls_trust.rs](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/src-tauri/tests/tls_trust.rs)

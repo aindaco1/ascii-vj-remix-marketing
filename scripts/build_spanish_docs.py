@@ -346,7 +346,11 @@ def translate_date_line(text: str) -> str | None:
 
 
 def known_translation(text: str) -> str | None:
-    """Reuse reviewed prose when only the source commit in a link changed."""
+    """Keep code intact and reuse reviewed prose across source revisions."""
+    # Command table cells are already complete. Keep them verbatim across releases.
+    if re.fullmatch(r"`[^`]+`", text):
+        return text
+
     links: dict[str, str] = {}
 
     def canonical_link(match: re.Match[str]) -> str:

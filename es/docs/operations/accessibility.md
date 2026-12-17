@@ -104,7 +104,8 @@ Comportamiento mínimo del teclado:
 - Enter/Space activa botones y alterna.
 - Las teclas de flecha operan controles deslizantes y selecciones nativas.
 - Escape cierra menús transitorios, ventanas emergentes y cuadros de diálogo.
-- El foco no queda atrapado en el lienzo de vista previa/salida.
+- El foco puede salir del lienzo de vista previa o de salida. Con 3D touch activo, se puede llegar a la vista previa con Tab, mover la cámara con las flechas y activar un efecto en el centro. Consulta los [controles de teclado](/es/docs/overview/features/#interactive-3d-cells).
+- El botón Copy tiene un nombre accesible y anuncia los cambios de estado. Si se deniega la escritura, se abre un campo de solo lectura con el texto seleccionado. Escape devuelve el foco al botón que abrió el diálogo.
 - Abrir y cerrar Pop Out no roba el foco permanentemente de los controles principales.
 
 Para controles de aprendizaje y mapeo MIDI:
@@ -197,4 +198,4 @@ Estos límites no eximen a los controles de la aplicación de los requisitos de 
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [docs/ACCESSIBILITY.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/ACCESSIBILITY.md)
+- [docs/ACCESSIBILITY.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/ACCESSIBILITY.md)

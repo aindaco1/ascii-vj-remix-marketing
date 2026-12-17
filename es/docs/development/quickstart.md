@@ -15,7 +15,7 @@ Utilice el repositorio de origen como árbol de trabajo:
 ```bash
 git clone https://github.com/aindaco1/ascii-vj-remix.git
 cd ascii-vj-remix
-git checkout fb2c236b99373988a386535526ed42b44ca8e77f
+git checkout bb2ffed1e84cc57ad78e30550c0129f155f5e1ef
 ```
 
 <a id="prerequisites"></a>
@@ -56,6 +56,12 @@ npm run video-io:stage
 ```
 
 La preparación de los SDK descarga dependencias de compilación con versiones fijadas desde fuentes oficiales. Es compatible con macOS arm64 y Windows/Linux x64, y debe ejecutarse antes de compilar o verificar la app de escritorio. El desarrollo solo para navegador no utiliza transportes nativos. Consulta el [empaquetado de bibliotecas de video nativo](/es/docs/operations/release/#native-video-runtime-packaging).
+
+Para probar la cola en tu equipo, compila el [paquete Dev opcional con YouTube](/es/docs/development/contributing/#optional-youtube-dev-package).
+
+<a id="local-development"></a>
+
+### Desarrollo local
 
 Ejecute el servidor de desarrollo del navegador:
 
@@ -103,7 +109,7 @@ Para tareas de empaquetado, firma, publicación o actualización, siga [Lanzamie
 
 ## Límite de desarrollo
 
-No añadas fuentes alojadas en línea, CDN, decodificadores en línea, telemetría ni dependencias de ejecución alojadas. Incluye los recursos de ejecución localmente. Los archivos multimedia permanecen locales salvo que el usuario active una salida de video compartida: NDI usa la LAN; Syphon comparte con apps en la misma Mac. No se admite audio en los transportes.
+El renderizado debe funcionar sin conexión. Consulta los [principios de seguridad](/es/docs/operations/security/#security-principles) para conocer las reglas de acceso a la red y de manejo de medios locales.
 
 
 
@@ -112,6 +118,6 @@ No añadas fuentes alojadas en línea, CDN, decodificadores en línea, telemetr�
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/CONTRIBUTORS.md)
-- [docs/TESTING.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/TESTING.md)
-- [docs/RELEASING.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/RELEASING.md)
+- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/CONTRIBUTORS.md)
+- [docs/TESTING.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/TESTING.md)
+- [docs/RELEASING.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/RELEASING.md)

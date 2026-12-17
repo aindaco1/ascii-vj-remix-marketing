@@ -77,6 +77,14 @@ class SourceSyncTests(unittest.TestCase):
         self.assertIn(f"/blob/{revision}/docs/USER_GUIDE.md#linux-ndi-sources-do-not-appear", result)
         self.assertNotIn("/blob/main/", result)
 
+    def test_queue_and_keyboard_links_use_the_mirrored_guide(self):
+        queue = ruby('SyncAsciiDocs.rewrite_links(input, "docs/USER_GUIDE.md", excerpt: true)',
+                     "[Queue](#youtube-queue)")
+        keyboard = ruby('SyncAsciiDocs.rewrite_links(input, "docs/ACCESSIBILITY.md")',
+                        "[Keyboard](USER_GUIDE.md#interactive-3d-cells)")
+        self.assertEqual(queue, "[Queue](/docs/overview/features/#youtube-queue)")
+        self.assertEqual(keyboard, "[Keyboard](/docs/overview/features/#interactive-3d-cells)")
+
     def test_launch_target_selects_notes_without_inventing_publication_date(self):
         changelog = "## [1.3.0] - Unreleased\n\nNative video sharing.\n\n## [1.2.0] - 2026-10-04\n\nOlder notes.\n"
         self.assertEqual(ruby('SyncAsciiDocs.site_release_version(input, target: "1.3.0")', changelog), "1.3.0")
@@ -128,8 +136,22 @@ class SourceSyncTests(unittest.TestCase):
         self.assertEqual(ruby('SyncAsciiDocs.release_copy(input["copy"], target: nil, changelog: input["changelog"])', value),
                          "Added in 1.3.0; see [release record](old).\nAvailable in the 1.4.0 candidate; see [release status](next).")
 
+    def test_queue_availability_changes_only_after_publication(self):
+        original = "Only the bundled YouTube Dev candidates may retrieve user-requested\n  recordings."
+        expression = 'SyncAsciiDocs.release_copy(input, changelog: "## [1.4.0] - %s")'
+        self.assertEqual(ruby(expression % "Unreleased", original), original)
+        published = ruby(expression % "2026-12-16", original)
+        self.assertIn("Desktop releases", published)
+        self.assertIn("/docs/overview/features/#youtube-queue", published)
+
 
 class TranslationTests(unittest.TestCase):
+    def test_command_cells_need_no_translation_or_overrides(self):
+        with patch("build_spanish_docs.REVIEWED_TRANSLATIONS", {}), patch("build_spanish_docs.cache", {}):
+            command = "`npm run smoke:youtube && npm run smoke:touch`"
+            self.assertEqual(known_translation(command), command)
+            self.assertIsNone(known_translation("`Copy` reads `glyphs`"))
+
     def test_pinned_links_reuse_reviewed_prose_before_cached_translation(self):
         base = "https://github.com/aindaco1/ascii-vj-remix/blob/"
         source = f"See [guide]({base}main/docs/USER_GUIDE.md#native-video-sharing)."

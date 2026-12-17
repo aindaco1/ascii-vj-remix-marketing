@@ -67,7 +67,7 @@ Los archivos multimedia adicionales incluidos permanecen ocultos como accesorios
 
 ### Archivos personalizados
 
-El modo de explorador utiliza las API de archivos del explorador y las URL de blobs. El modo Tauri utiliza un comando de diálogo nativo y registra el archivo seleccionado bajo una identificación de medio local de sesión. Esa identificación de medio está expuesta a la vista web a través del protocolo de activos de Tauri. Los archivos MKV utilizan inmediatamente la ruta de marco sin formato FFmpeg incluida. Otros videos seleccionados prueban primero el decodificador de la plataforma y vuelven a intentarlo a través de FFmpeg incluido si ese decodificador rechaza el archivo.
+El navegador usa sus API de archivos y URL de tipo blob. En Tauri, un comando abre el selector nativo y registra el archivo seleccionado con un identificador válido durante la sesión. La vista web recibe ese identificador mediante el protocolo de recursos de Tauri. Los archivos MKV pasan directamente por la decodificación de fotogramas sin procesar de FFmpeg. Para los demás videos, la aplicación prueba primero el decodificador del sistema y, si este rechaza el archivo, recurre a FFmpeg. Para los clips de la cola de YouTube, también comprueba primero la compatibilidad con H.264 y AAC. Si se usa FFmpeg, este decodifica el audio estéreo a 48 kHz en bloques de cuatro segundos. Web Audio programa su reproducción según el reloj del video. Al pausar, repetir o cambiar la fuente, se descartan los datos que lleguen tarde y se detiene el audio programado. Pop Out solo recibe fotogramas.
 
 El límite de seguridad importante es que el renderizador reciba una URL de medio reproducible o una identificación registrada. No obtiene acceso amplio al sistema de archivos.
 
@@ -109,6 +109,8 @@ Linux: bundled FFmpeg V4L2 input
 ```
 
 La presentación nativa de Pop Out evita la lectura del canvas del WebView y el envío de cada fotograma por Tauri IPC. En Windows, un único cliente nativo controla la cámara para ambas vistas; reduce el tamaño del último fotograma, lo codifica como JPEG y lo devuelve mediante una respuesta binaria de Tauri a un canvas que consume el preview WebGPU existente. En Linux, el preview principal del WebView se pausa mientras Pop Out nativo controla un dispositivo V4L2 exclusivo y recupera la cámara al cerrarse. Windows/Linux comprueban un fotograma antes de mostrar la salida nativa y recurren a la duplicación acotada si no pueden abrir el dispositivo. Windows conserva esa primera captura en vez de abrir dos veces la cámara. El callback asíncrono de Media Foundation actualiza un único espacio para el último fotograma, independientemente del renderizado GPU y de las lecturas del preview.
+
+Windows usa un punto de entrada de cómputo más pequeño para los medios. El shader de celdas completo se compila por separado para las escenas procedurales. Ambos pueden usar el shader de vértices 3D. El renderizador nativo conserva en la GPU las canalizaciones de renderizado y actualiza los enlaces a los recursos cuando cambia el punto de entrada de cómputo.
 
 ### Audio
 
@@ -422,9 +424,21 @@ Reglas de compatibilidad:
 - Los decodificadores JS y Rust deben seguir siendo compatibles con los vectores generados por Python.
 - Los cambios de códec requieren pruebas vectoriales.
 
+<a id="interactive-3d-presentation-and-text-capture"></a>
+
+## Presentación 3D interactiva y captura de texto
+
+La etapa de cálculo de celdas sigue determinando los índices de los glifos, el color y la cobertura. Con 3D touch activo, la etapa de presentación dibuja una instancia de la malla por celda mediante una [geometría compartida](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/shared/touch-geometry.wgsl.js). WebGPU y wgpu nativo usan WGSL directamente. WebGL2 usa el traductor de shaders espaciales. La cara frontal toma una muestra del glifo existente y las cuatro caras laterales usan el color sombreado de la celda. Las celdas sin cobertura omiten la escritura de profundidad. Off conserva la presentación a pantalla completa. Canvas proyecta las celdas con cobertura en orden de profundidad y reutiliza un lienzo auxiliar. La salida compartida de la GPU nativa usa el mismo módulo de presentación que Pop Out.
+
+El [contrato espacial](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/shared/spatial-contract.json) define los controles 3D como globales. La posición y la hora de inicio del gesto y la posición de la cámara son temporales. La vista principal transforma las coordenadas del puntero según el ajuste del lienzo y la transformación inversa de la cámara. Cada renderizador calcula el movimiento localmente a partir del reloj sincronizado. El bloque de parámetros uniformes de presentación añade cuatro vectores alineados a partir del byte 64. El bloque de escena de 52 valores de punto flotante y el historial de retroalimentación siguen siendo independientes.
+
+Cuando se pulsa Copy, la [lectura de celdas](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/renderers/shared/cell-readback.js) obtiene las últimas texturas de celdas y cobertura enviadas. Canvas recoge los glifos del siguiente fotograma durante el dibujo habitual. Ambos métodos serializan las filas de arriba abajo antes de la proyección. No hay transferencias al portapapeles por fotograma ni reconocimiento óptico de caracteres.
+
 <a id="rustffmpeg-media-pipeline"></a>
 
 ## Canalización de medios Rust/FFmpeg
+
+Cuando falla la decodificación de un video local, `TauriRawVideoSource` lee lotes de tamaño limitado de la sesión de fotogramas sin procesar. Avanza según las marcas de tiempo del video, conserva el último fotograma que corresponde mostrar si hay retrasos y procesa los fotogramas restantes antes de repetir o detener la reproducción. Cambiar Target FPS conserva la sesión y el reloj del video. El decodificador adaptativo de Stream procesa en serie los paquetes que dependen de otros, limita la cola y descarta el trabajo obsoleto al recibir INIT o detenerse.
 
 La ruta Rust/FFmpeg transfiere la ruta de preparación de flujo Python/FastAPI hacia un motor local empaquetado en escritorio.
 
@@ -578,7 +592,7 @@ UC-33e DIN output
 - Captura/restaura paquetes SysEx opacos delimitados a través de la salida mioXC seleccionada sin exponer los permisos MIDI a la ventana de salida.
 - Las capas de mapeo y transporte están cubiertas por pruebas automatizadas, pero la restauración/verificación física del banco completo sigue siendo una brecha de aceptación experimental.
 
-Consulte [UC-33e y mioXC MIDI Control](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/MIDI_UC33E.md) para ver el mapa físico.
+Consulte [UC-33e y mioXC MIDI Control](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/MIDI_UC33E.md) para ver el mapa físico.
 
 <a id="packaging-and-offline-runtime"></a>
 
@@ -657,4 +671,4 @@ Al cargar presets integrados normales se conservan los campos canónicos del ace
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [docs/RENDERING_ENGINE.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/RENDERING_ENGINE.md)
+- [docs/RENDERING_ENGINE.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/RENDERING_ENGINE.md)

@@ -9,18 +9,18 @@ parent: "Reference"
 
 This document contains prospective work only. It is not a description of the
 current product and it does not promise a release date or version. Current
-behavior belongs in the [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md) and practice guides; completed
+behavior belongs in the [User Guide](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md) and practice guides; completed
 work and release history belong in the [Changelog](/docs/reference/changelog/).
 
 ## Distribution and Platform Validation
 
 - Prepare paid future builds, updates, and support using the
-  [draft customer language, Entitle eligibility memo, and distribution review](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/proposals/paid-distribution-review.md).
+  [draft customer language, Entitle eligibility memo, and distribution review](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/proposals/paid-distribution-review.md).
   Resolve the documented notice/source-delivery findings before paid release;
   preserve existing license restrictions and offline use after coverage expiry.
 
 - Complete the remaining physical checks for the owner-approved
-  [1.1.0 Spatial ASCII release](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.1.0.md#release-decision--2026-09-29):
+  [1.1.0 Spatial ASCII release](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.1.0.md#release-decision--2026-09-29):
   reference-floor performance, camera/audio/GPU behavior on Windows/Linux,
   external-display alignment, physical MIDI and sound-to-display latency.
 
@@ -28,7 +28,7 @@ work and release history belong in the [Changelog](/docs/reference/changelog/).
   including macOS 13 runtime regression, physical capture/MIDI/permission and
   external-display checks, and signed Xcode 27 artifact/toolchain promotion.
   Current published evidence and remaining boundaries are in the
-  [1.0.4 record](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.0.4.md#issue-review--2026-09-16).
+  [1.0.4 record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.0.4.md#issue-review--2026-09-16).
 
 - Add Authenticode signing and timestamping for Windows installers when a
   sustainable signing provider and release policy are in place.
@@ -38,21 +38,22 @@ work and release history belong in the [Changelog](/docs/reference/changelog/).
   virtual Windows and Linux machines.
 - Validate Linux AppImage, deb, and rpm packages across a maintained distro
   matrix. Complete the Ubuntu/Fedora physical camera testing deferred in the
-  [1.0.3 release decision](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.0.3.md#release-decision--2026-09-04),
+  [1.0.3 release decision](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.0.3.md#release-decision--2026-09-04),
   using the maintained [hardware checks](/docs/operations/testing/#hardware-and-platform-checks).
 - Confirm macOS privacy grants survive an identity-stable public updater hop on
   a clean machine.
-- Investigate the unexplained [1.3.2 download failure](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.3.3.md)
+- Investigate the unexplained [1.3.2 download failure](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.3.md)
   and surface an actionable error when a download times out. The
-  [1.3.4 acceptance check](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.3.4.md) covers an interrupted
+  [1.3.4 acceptance check](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.4.md) covers an interrupted
   transfer and a successful throttled retry on macOS.
-- Decide whether Windows releases need a fixed WebView2 runtime for offline
-  installation.
+- Test the bundled Evergreen WebView2 offline installer on a clean Windows
+  machine that lacks WebView2. Measure Pop Out startup on physical GPUs
+  against the [hosted results](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.4.0.md#published-packages-and-updates).
 
 ## Native Video Release Acceptance
 
 The published scope and automated acceptance are recorded in the
-[1.3.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.3.0.md).
+[1.3.0 release record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.0.md).
 Complete the deferred Windows/Linux installed transport matrix, physical LAN and
 HX2/HX3/device interoperability, sustained performance, network-permission
 recovery, sleep/wake, macOS 13 runtime and transparent-media coverage in that
@@ -73,6 +74,11 @@ physical privacy-grant and transport behavior after updating remain follow-ups.
   full-bank dump.
 
 ## Productized Stream Mode
+
+- Start the next [ASCILINE comparison](https://github.com/YusufB5/ASCILINE/commits/main/)
+  after [f9d9e5e](https://github.com/YusufB5/ASCILINE/commit/f9d9e5e52f94a667fef34e3d273b852c77e220ed).
+  Require a measured playback or bandwidth problem before adding codecs, a
+  streaming server or download caching. Keep the [source review](/docs/development/contributing/#license).
 
 - Decide whether a normal-user stream source uses the Rust/FFmpeg session path,
   a bundled sidecar, an external connector, or a reviewed combination.
@@ -118,8 +124,8 @@ physical privacy-grant and transport behavior after updating remain follow-ups.
   Overlay and bounded Reports diagnostics.
 - Add repeatable optimized-build benchmarks for main preview and Pop Out.
 - Add synthetic timestamped camera-latency and audio-response tests.
-- Track frame rate, frame drops, upload/skip counts, and parameter propagation
-  with comparable benchmark output.
+- Compare source timestamps, preview submissions, actual Pop Out presentation,
+  dropped frames and upload skips across platforms. Count parameter changes separately.
 - Repeat the 0.9.11 1080p/audio/native-output workload on the Apple M1/16 GB
   reference floor and a comparable physical Windows integrated-GPU machine;
   retain automated Windows/Linux build and renderer smokes between physical
@@ -175,7 +181,7 @@ physical privacy-grant and transport behavior after updating remain follow-ups.
   UC-33e/mioXC rig.
 - Maintain a troubleshooting matrix for permissions, GPU fallback, codecs, and
   output-window issues.
-- Keep the [documentation index](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/README.md), user/developer guides, and practice
+- Keep the [documentation index](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/README.md), user/developer guides, and practice
   guides aligned with verified behavior.
 
 ## Planning Constraints
@@ -197,4 +203,4 @@ physical privacy-grant and transport behavior after updating remain follow-ups.
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [docs/ROADMAP.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/ROADMAP.md)
+- [docs/ROADMAP.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/ROADMAP.md)

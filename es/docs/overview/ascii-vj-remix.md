@@ -8,7 +8,7 @@ lang: es
 
 # ASCII VJ Remix
 
-Estas secciones siguen la revisión importada del código fuente. Consulta la [Base de la versión](/es/docs/overview/changelog-baseline/) para ver las notas de **1.3.4**. La identidad del producto, los requisitos y la orientación sobre hardware se seleccionan directamente de sus guías canónicas.
+Estas secciones corresponden a la revisión importada. Consulta las notas de **1.4.0** en la [Base de la versión](/es/docs/overview/changelog-baseline/). La descripción del producto, los requisitos y las recomendaciones de hardware proceden directamente de sus guías de referencia.
 
 <a id="what-this-project-is"></a>
 
@@ -96,7 +96,7 @@ En portátiles:
 - Cierre Pop Out cuando no necesite una segunda superficie de salida.
 - Prefiera la imagen de demostración incorporada o un solo video cuando realice pruebas con batería.
 
-Para instalación, permisos, privacidad y solución de problemas, utilice la [Guía del usuario](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md).
+Para instalación, permisos, privacidad y solución de problemas, utilice la [Guía del usuario](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md).
 
 
 
@@ -105,6 +105,6 @@ Para instalación, permisos, privacidad y solución de problemas, utilice la [Gu
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [README.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/README.md)
-- [docs/USER_GUIDE.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/USER_GUIDE.md)
-- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/CHANGELOG.md)
+- [README.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/README.md)
+- [docs/USER_GUIDE.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/USER_GUIDE.md)
+- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/CHANGELOG.md)

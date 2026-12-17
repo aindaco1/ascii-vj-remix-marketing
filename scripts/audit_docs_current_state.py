@@ -23,6 +23,7 @@ SPANISH_CURRENT_STATE_EXCLUSIONS = {
 }
 
 FORBIDDEN_CURRENT_STATE = {
+    "outdated YouTube availability": re.compile(r"Only the bundled YouTube Dev candidates|Intentional internet paths are limited to the updater"),
     "stale WTF flat-scene probability": re.compile(r"selects Flat Media with 80% probability|Media with 80% probability", re.I),
     "stale release-candidate baseline": re.compile(r"The current source/package release candidate is", re.I),
     "stale 1.1.0 publication status": re.compile(r"Spatial stage \(1\.1\.0, unpublished\)|The release is currently a local development build|public installers have not been replaced", re.I),
@@ -73,6 +74,7 @@ ENGLISH_RELEASE_CLAIMS = {
 }
 
 SPANISH_RELEASE_CLAIMS = {
+    "dated release baseline": re.compile(r"La versión actual es \*\*([0-9]+\.[0-9]+\.[0-9]+)\*\*"),
     "current docs feature set": re.compile(
         r"documentos(?: fuente)? actuales describen.*?\*\*([0-9]+\.[0-9]+\.[0-9]+)\*\*",
         re.I,
@@ -83,6 +85,10 @@ SPANISH_RELEASE_CLAIMS = {
 }
 
 REQUIRED_FEATURE_MARKERS = [
+    "### Video playback",
+    "### YouTube queue",
+    "### Interactive 3D cells",
+    "### Copy as ASCII text",
     "Visual presets, playlists, and WTF preserve your playback volume, mute, and loop settings",
     "### Native Video Sharing",
     "NDI High Bandwidth output is implemented",
@@ -128,14 +134,8 @@ HOMEPAGE_MARKERS = {
         "Built-in looks",
         "Find your look",
         "Save your own presets",
-        "WTF",
         "Latest release",
-        "NDI runtime update.",
-        "Version 1.3.4",
-        "Native video sharing now includes the NDI 6.4.0 runtime.",
-        "NDI 6.4.0",
-        "NDI®",
-        "Syphon",
+        "YouTube queue",
     ],
     "es/index.md": [
         "96 presets integrados, 21 paletas",
@@ -144,14 +144,8 @@ HOMEPAGE_MARKERS = {
         "Looks integrados",
         "Encuentra tu look",
         "Guarda tus propios presets",
-        "WTF",
         "Última versión",
-        "Actualización del runtime NDI.",
-        "versión 1.3.4",
-        "El video nativo compartido ahora incluye el runtime NDI 6.4.0.",
-        "NDI 6.4.0",
-        "NDI®",
-        "Syphon",
+        "cola de YouTube",
     ],
 }
 
@@ -249,14 +243,6 @@ def audit_translated_source_links(errors: list[str]) -> None:
 
 def main() -> int:
     errors: list[str] = []
-    for name, markers in HOMEPAGE_MARKERS.items():
-        homepage = ROOT / name
-        body = homepage.read_text(errors="replace")
-        for marker in markers:
-            if marker not in body:
-                errors.append(f"{name}: missing current homepage marker: {marker}")
-        if re.search(r"first stable desktop release|primera versión estable de escritorio|\b69\b|\b16 (?:built-in palettes|paletas integradas)\b", body):
-            errors.append(f"{name}: stale 1.0.0 homepage copy")
     try:
         release = product_value("version")
         icon_sha256 = product_value("sha256")
@@ -264,6 +250,16 @@ def main() -> int:
         errors.append(str(exc))
         release = ""
         icon_sha256 = ""
+
+    shared_markers = [f"ASCII VJ Remix {release}", "3D touch", "Copy as ASCII text", "WTF", "NDI®", "Syphon"]
+    for name, markers in HOMEPAGE_MARKERS.items():
+        homepage = ROOT / name
+        body = homepage.read_text(errors="replace")
+        for marker in shared_markers + markers:
+            if marker not in body:
+                errors.append(f"{name}: missing current homepage marker: {marker}")
+        if re.search(r"first stable desktop release|primera versión estable de escritorio|\b69\b|\b16 (?:built-in palettes|paletas integradas)\b", body):
+            errors.append(f"{name}: stale 1.0.0 homepage copy")
 
     audit_tree(DOCS, CURRENT_STATE_EXCLUSIONS, FORBIDDEN_CURRENT_STATE, errors)
     audit_tree(
@@ -344,7 +340,8 @@ def main() -> int:
                        "Flat Media", "Bright output", "Mandelbox Passage", "Phosphor Echo",
                        "Fractal Accents", "Subtle Limit", "Threadlight", "Silver Etching",
                        "Contour Silk", "Julia Glass", "Chromatic Undertow", "Phosphor Lace",
-                       "NDI® Input", "Syphon Input", "Video I/O", "NDI High Bandwidth"]:
+                       "NDI® Input", "Syphon Input", "Video I/O", "NDI High Bandwidth",
+                       "Cola de YouTube", "Celdas 3D interactivas", "3D touch", "Copy as ASCII text"]:
             if marker not in spanish_feature_body:
                 errors.append(f"{relative(spanish_features)}: missing current feature marker: {marker}")
 
@@ -365,12 +362,14 @@ def main() -> int:
         ]):
             errors.append(f"{relative(quickstart)}: missing canonical contributor setup")
         for filename, markers in {
+            "development/contributing.md": ["### Optional YouTube Dev package", "ASCILINE_YOUTUBE_RELEASE=1"],
             "development/shared-desktop-services.md": ["docs/SHARED_DESKTOP_MIGRATION.md", "## Shared-Service Maintenance", "platform-desktop.json"],
             "operations/testing.md": ["## Jev Development Testing", "npm test -- --offline", "platform-desktop.json", "## Spatial renderer changes", "### Audio response", "96 total / 68 accelerated / 28 explicit", "### Fractal accent regression checks", "npm run smoke:wtf", "## Native Video I/O", "npm run test:video-io-alpha", "npm run test:video-io-runtime"],
             "development/rendering-engine.md": ["## Indexed Palette Cycling", "## Spatial stage (1.1.0)", "96 total, 68 accelerated, 28 explicit Canvas", "## Fractal accents", "thirteen vec4s (208 bytes)", "## Native Video I/O", "two consecutive frame submission failures", "one WebGPU rebuild"],
             "operations/security.md": ["## Native Video Transport Boundary", "Both transports omit audio", "NDI 6.4.0 agreement", "### Opt-in private licensing pilot", "The default shipping configuration remains on the public feed."],
             "operations/release.md": ["## Native Video Runtime Packaging", "## Preparing a Candidate Without Publishing", "## Distribution notices and corresponding source", "npm run licenses:sources", "npm run check:distribution", "NDI 6.4.0 agreement"],
-            "reference/commands.md": ["npm run licenses:stage", "npm run licenses:sources", "npm run check:distribution", "smoke:video-playback", "scripts/smoke_video_playback.mjs", "## TLS Trust Acceptance", "npm run test:tls", "CertDistrusted", "src-tauri/tests/tls_trust.rs"],
+            "reference/commands.md": ["npm run licenses:stage", "npm run licenses:sources", "npm run check:distribution", "smoke:video-playback", "scripts/smoke_video_playback.mjs", "## TLS Trust Acceptance", "npm run test:tls", "CertDistrusted", "src-tauri/tests/tls_trust.rs",
+                                      "npm run smoke:youtube", "npm run smoke:touch", "npm run smoke:ascii-copy"],
         }.items():
             path = DOCS / filename
             body = path.read_text() if path.exists() else ""

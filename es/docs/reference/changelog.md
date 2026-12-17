@@ -10,6 +10,19 @@ lang: es
 
 # Registro de cambios
 
+## [1.4.0] - 2026-12-16
+
+- Activa **3D touch** en Space / Motion. Gira la cámara, desplázala o ajusta el zoom sobre una cuadrícula de columnas o mosaicos flotantes cuya altura depende del brillo. Activa Hole, Bump, Repel, Ripple, Blast y Melt en la vista previa o con el teclado.
+- **Copy as ASCII text** copia un fotograma de glifos con sus caracteres Unicode, espacios y saltos de línea. Si falla el acceso al portapapeles, copia el texto seleccionado en el diálogo.
+- Pega el enlace de un video, una lista de reproducción o un canal de YouTube en **Source → YouTube**. Remix reproduce una copia local mientras prepara el siguiente clip. Una barra en movimiento indica que la carga sigue en curso. La cola empieza con sonido y recuerda durante la sesión si lo silencias. Si al navegador le falta un códec para MP4, el FFmpeg incluido decodifica la imagen y el sonido.
+- Consulta los nuevos avisos de las herramientas auxiliares en **Software licenses**.
+- Pausa y reanuda los videos desde **Source**, donde también puedes silenciar el audio y ajustar el volumen. Pop Out muestra el fotograma completo aunque el video y la pantalla tengan proporciones distintas.
+- En Windows, Pop Out puede mostrar el video mientras la GPU prepara las escenas procedurales en segundo plano.
+- Los clips que usan FFmpeg muestran los últimos fotogramas del búfer antes de detenerse o repetirse. Cambiar Target FPS mantiene la velocidad de reproducción.
+- Stream procesa en orden los paquetes adaptativos y descarta el trabajo de sesiones anteriores. Sigue siendo una función de desarrollo.
+
+Consulta el [registro de la versión 1.4.0](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.4.0.md).
+
 ## [1.3.4] - 2026-11-19
 
 - Recupera una vista previa WebGPU bloqueada conservando la imagen actual o el video en reproducción, el preset y la preferencia de backend. Ante fallos repetidos, usa un renderizador alternativo disponible.
@@ -35,12 +48,12 @@ lang: es
 
 ## [1.3.0] - 2026-10-13
 
-La evidencia de publicación y aceptación se documenta en el [registro de la versión 1.3.0](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.3.0.md).
+La evidencia de publicación y aceptación se documenta en el [registro de la versión 1.3.0](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.3.0.md).
 
 - Añade entrada y salida nativas de video [NDI®](https://ndi.video/) en las plataformas de escritorio y entrada y salida Syphon Metal en macOS, con una entrada en vivo seleccionada y destinos NDI, Syphon y Pop Out simultáneos. Los transportes no incluyen audio.
 - Añade controles compactos de Video I/O, descubrimiento explícito de fuentes, reconexión, formatos de salida 720p/1080p y salidas compartidas desactivadas al iniciar la app.
 - Conserva la transparencia de la fuente independientemente de la selección de glifos en GPU, Canvas, salida nativa y transiciones; las escenas procedurales pueden añadir contenido visible.
-- Incluye bibliotecas nativas con versiones fijadas y sus avisos, valida su preparación y firma las bibliotecas anidadas en Mac. Consulta la [evidencia Dev y los requisitos de lanzamiento pendientes](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/NATIVE_VIDEO_IO_DEV.md).
+- Incluye bibliotecas nativas con versiones fijadas y sus avisos, valida su preparación y firma las bibliotecas anidadas en Mac. Consulta la [evidencia Dev y los requisitos de lanzamiento pendientes](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/NATIVE_VIDEO_IO_DEV.md).
 
 NDI® es una marca registrada de Vizrt NDI AB.
 
@@ -71,7 +84,7 @@ NDI® es una marca registrada de Vizrt NDI AB.
 - Las configuraciones opcionales de escena tienen alturas e inclinaciones de cámara, velocidades y encuadres distintos, además de un corredor estrecho, un techo inclinado de catedral, una costa baja y una vista orbital giratoria. Se añaden escenas compartidas y acotadas de ruinas recursivas, Mandelbrot, Mandelbulb y Mandelbox, con controles de zoom, detalle y forma.
 - Se conservan las ediciones visuales manuales y MIDI realizadas durante una transición de preset, evitando que la transición las sobrescriba. Se mantiene el look Custom actual y la reproducción del material.
 - Se conservan Classic Camera ASCII como selección predeterminada, Auto como preferencia de backend y los límites de densidad. El contrato de asignación de presets pasa a ser de 90 en total: 62 acelerados y 28 asignados explícitamente a Canvas.
-- Se añaden comprobaciones de geometría, movimiento, paridad de píxeles entre CPU y GPU, desvanecimiento de estelas y continuidad del video. Consulte el [alcance y la aceptación de la versión](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/releases/RELEASE_1.1.0.md).
+- Se añaden comprobaciones de geometría, movimiento, paridad de píxeles entre CPU y GPU, desvanecimiento de estelas y continuidad del video. Consulte el [alcance y la aceptación de la versión](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.1.0.md).
 
 ## [1.0.6] - 2026-09-25
 
@@ -747,4 +760,4 @@ La versión 0.9.11 agrega paletas de proyecto con presupuesto de rendimiento, tr
 ## Material de origen
 
 Esta página se genera a partir del material fuente de ASCII VJ Remix. Fuentes primarias:
-- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/CHANGELOG.md)
+- [CHANGELOG.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/CHANGELOG.md)

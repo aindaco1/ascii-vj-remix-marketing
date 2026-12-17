@@ -376,3 +376,21 @@ English desktop and Spanish mobile checks found no horizontal overflow.
   Updated the translated heading, release badges, metadata and homepage audit
   markers to match. Technical recovery details remain in the developer guides
   and release notes.
+
+## 2026-12-16 — 1.4.0 interactive 3D and playback
+
+- Imported the clean app checkout at `bb2ffed1e84cc57ad78e30550c0129f155f5e1ef`.
+  It includes the [publication record](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/releases/RELEASE_1.4.0.md)
+  added after the [v1.4.0 release](https://github.com/aindaco1/ascii-vj-remix/releases/tag/v1.4.0)
+  at `cb116a5475fd04cbdb68694d0b9def801ad04d9c`.
+- GitHub reported 22 uploaded assets. Both homepages link to the published
+  DMG, EXE and AppImage, which returned HTTP 200. The public updater manifest
+  lists 1.4.0 for nine platform entries.
+- Cross-checked the queue against the release workflow and `src-tauri/src/youtube.rs`.
+  The importer corrects older Dev-only, Mac-only cache and network descriptions
+  in the pinned guides. Remove those substitutions when upstream catches up.
+- Refreshed both languages for the queue, 3D touch, ASCII text copy and playback.
+  Both generators reproduced identical output. All 19 tests, the production
+  build and all five audits passed. Checked the local release pages, feature
+  links and language switching at 1360, 390 and 320 CSS pixels. Desktop tests
+  and website publication remain separate.

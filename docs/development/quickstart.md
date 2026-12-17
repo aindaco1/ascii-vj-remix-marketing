@@ -12,7 +12,7 @@ Use the source repository as the working tree:
 ```bash
 git clone https://github.com/aindaco1/ascii-vj-remix.git
 cd ascii-vj-remix
-git checkout fb2c236b99373988a386535526ed42b44ca8e77f
+git checkout bb2ffed1e84cc57ad78e30550c0129f155f5e1ef
 ```
 
 ## Prerequisites
@@ -55,6 +55,10 @@ SDK staging downloads pinned build inputs from official sources. It supports
 macOS arm64 and Windows/Linux x64, and must run before desktop builds/checks.
 The browser-only development path does not use native transports. See
 [native runtime packaging](/docs/operations/release/#native-video-runtime-packaging).
+
+To test the queue locally, build the [optional YouTube Dev package](/docs/development/contributing/#optional-youtube-dev-package).
+
+### Local development
 
 Run the browser dev server:
 
@@ -104,13 +108,13 @@ For packaging, signing, publication, or updater work, follow [Release and Update
 
 ## Development Boundary
 
-Do not add hosted fonts, CDNs, online decoders, telemetry, or hosted runtime dependencies. Keep runtime assets bundled locally. Media stays local unless the user enables video sharing: NDI uses the LAN; Syphon shares with apps on the same Mac. Transport audio is not supported.
+Keep rendering functional offline. See [Security Principles](/docs/operations/security/#security-principles) for network access and local media handling.
 
 
 
 ## Source Material
 
 This page is generated from ASCII VJ Remix source material. Primary sources:
-- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/CONTRIBUTORS.md)
-- [docs/TESTING.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/TESTING.md)
-- [docs/RELEASING.md](https://github.com/aindaco1/ascii-vj-remix/blob/fb2c236b99373988a386535526ed42b44ca8e77f/docs/RELEASING.md)
+- [docs/CONTRIBUTORS.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/CONTRIBUTORS.md)
+- [docs/TESTING.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/TESTING.md)
+- [docs/RELEASING.md](https://github.com/aindaco1/ascii-vj-remix/blob/bb2ffed1e84cc57ad78e30550c0129f155f5e1ef/docs/RELEASING.md)

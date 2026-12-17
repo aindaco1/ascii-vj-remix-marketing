@@ -27,8 +27,8 @@ hide_search: true
     <h2 id="que-financia-tu-apoyo">Qué financia tu apoyo</h2>
     <ul>
       <li>mejoras del renderizador y la ventana de salida</li>
-      <li>control visual reactivo al audio</li>
-      <li>pulido del flujo de cámara y medios locales</li>
+      <li>visuales que reaccionan al sonido y controles 3D interactivos</li>
+      <li>entrada de cámara, reproducción local y cola de YouTube</li>
       <li>firma de macOS y mantenimiento de lanzamientos</li>
       <li>verificación de empaquetado para Windows/Linux</li>
       <li>pruebas de video nativo compartido, transparencia e interoperabilidad</li>

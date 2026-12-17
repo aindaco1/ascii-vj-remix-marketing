@@ -1,6 +1,6 @@
 ---
 title: ASCII VJ Remix
-description: "ASCII VJ Remix turns video, cameras and sound into live ASCII visuals. Version 1.3.4 updates native video sharing to NDI 6.4.0."
+description: "ASCII VJ Remix 1.4.0 turns video into live ASCII visuals. Queue YouTube clips, play with interactive 3D cells and copy a frame as text."
 layout: homepage
 nav_enabled: false
 nav_exclude: true
@@ -8,7 +8,7 @@ nav_exclude: true
 <section class="hero" aria-labelledby="home-title">
   <div class="hero-title-block">
     <h1 id="home-title">Simple visuals for DJs. Deep ASCII control for VJs.</h1>
-    <p class="release-status">Latest release: <a href="#release-heading"><strong>v{{ site.data.product.latest_release.version }}</strong> · NDI runtime update</a></p>
+    <p class="release-status">Latest release <a href="#release-heading"><strong>v{{ site.data.product.latest_release.version }}</strong> · YouTube and 3D touch</a></p>
   </div>
   <aside class="demo-frame demo-frame--video" aria-label="ASCII VJ Remix product preview">
     {% assign hero_webm = '/assets/videos/ascii-hero.webm' %}
@@ -22,7 +22,7 @@ nav_exclude: true
 </section>
 
 <section class="hero-action-band" aria-label="ASCII VJ Remix summary and actions">
-  <p class="hero-lede">ASCII VJ Remix turns video clips, cameras, and sound into live ASCII visuals. DJs can get a clean visualizer running fast. VJs can fine-tune the image, push the filters harder, and send the output to a screen.</p>
+  <p class="hero-lede">Turn a clip or a camera feed into live ASCII visuals. Let the music drive the motion or trigger effects with your mouse or keyboard. Project the result and keep the controls on your screen.</p>
   <div class="cta-row">
     {% include download-latest-button.html label="Download latest" %}
   </div>
@@ -56,7 +56,7 @@ nav_exclude: true
   <p class="kicker">Capabilities</p>
   <h2 id="capabilities-heading">Fast when you need it. Detailed when you want it.</h2>
   <div class="stack-list">
-    <article class="card"><h3>Video and camera input</h3><p>Use clips or live camera sources as raw material, then turn them into ASCII, cell, pixel, and glyph-based visuals.</p></article>
+    <article class="card"><h3>Video and camera input</h3><p>Use a live camera or load a video. Pause the clip to hold a frame while your effects keep moving. Press Play to pick up where you left off.</p></article>
     <article class="card"><h3>Sound-reactive motion</h3><p>Let rhythm, brightness, density, and frequency bands move the image so the visuals respond to the set instead of sitting still.</p></article>
     <article class="card"><h3>Palette, dither, and glyph control</h3><p>Combine 21 built-in palettes with Bayer dithering, glyph depth and color controls, multilingual character sets, and custom Unicode ramps.</p></article>
     <article class="card"><h3>From bold blocks to fine detail</h3><p>Adjust cell size and spacing, or enable Advanced Density for grids up to 900 columns.</p></article>
@@ -66,9 +66,11 @@ nav_exclude: true
 </section>
 
 <section class="section-band" aria-labelledby="release-heading">
-  <p class="kicker">Latest release</p>
-  <h2 id="release-heading">v{{ site.data.product.latest_release.version }}: NDI runtime update.</h2>
-  <p class="section-intro">Native video sharing now includes the NDI 6.4.0 runtime.</p>
+  <p class="kicker">Latest release · v{{ site.data.product.latest_release.version }}</p>
+  <h2 id="release-heading">Send a ripple through your video.</h2>
+  <p class="section-intro">Turn on <a href="{{ '/docs/overview/features/#interactive-3d-cells' | relative_url }}">3D touch</a> to lift bright parts of the image into columns or floating tiles. Drag to orbit the grid. Choose Ripple and click where you want the wave to start.</p>
+  <p class="section-intro">Paste a video, playlist or channel link into the <a href="{{ '/docs/overview/features/#youtube-queue' | relative_url }}">YouTube queue</a>. Remix plays a local copy while it loads the next clip. Use it only when YouTube permits automated access and you have permission to download and remix the recording.</p>
+  <p class="section-intro">Choose <a href="{{ '/docs/overview/features/#copy-as-ascii-text' | relative_url }}">Copy as ASCII text</a> to paste the flat grid into a text editor. It keeps the characters, spaces and line breaks.</p>
   <p class="release-link"><a href="{{ '/docs/overview/changelog-baseline/' | relative_url }}">See what’s new in v{{ site.data.product.latest_release.version }}</a></p>
 </section>
 

@@ -26,8 +26,8 @@ hide_search: true
     <h2 id="what-support-funds">What support funds</h2>
     <ul>
       <li>renderer and output-window improvements</li>
-      <li>audio-reactive visual control</li>
-      <li>camera and local media workflow polish</li>
+      <li>audio-reactive visuals and interactive 3D controls</li>
+      <li>camera input, local playback and the YouTube queue</li>
       <li>macOS signing and release maintenance</li>
       <li>Windows/Linux packaging verification</li>
       <li>native video sharing, transparency, and interoperability testing</li>

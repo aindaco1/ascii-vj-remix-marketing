@@ -1,6 +1,6 @@
 ---
 title: ASCII VJ Remix
-description: "ASCII VJ Remix convierte video, cámaras y sonido en visuales ASCII en vivo. La versión 1.3.4 actualiza NDI a 6.4.0."
+description: "ASCII VJ Remix 1.4.0 convierte videos en visuales ASCII en vivo. Pon clips de YouTube en cola, juega con celdas 3D y copia un fotograma como texto."
 layout: homepage
 lang: es
 nav_enabled: false
@@ -9,7 +9,7 @@ nav_exclude: true
 <section class="hero" aria-labelledby="home-title">
   <div class="hero-title-block">
     <h1 id="home-title">Visuales simples para DJs. Control ASCII profundo para VJs.</h1>
-    <p class="release-status">Última versión: <a href="#release-heading"><strong>v{{ site.data.product.latest_release.version }}</strong> · Actualización del runtime NDI</a></p>
+    <p class="release-status">Última versión <a href="#release-heading"><strong>v{{ site.data.product.latest_release.version }}</strong> · YouTube y 3D touch</a></p>
   </div>
   <aside class="demo-frame demo-frame--video" aria-label="Preview de ASCII VJ Remix">
     {% assign hero_webm = '/assets/videos/ascii-hero.webm' %}
@@ -23,7 +23,7 @@ nav_exclude: true
 </section>
 
 <section class="hero-action-band" aria-label="Resumen y acciones de ASCII VJ Remix">
-  <p class="hero-lede">ASCII VJ Remix convierte clips de video, cámaras y sonido en visuales ASCII en vivo. Los DJs pueden tener un visualizador limpio corriendo rápido. Los VJs pueden ajustar la imagen, empujar más fuerte los filtros y enviar la salida a una pantalla.</p>
+  <p class="hero-lede">Convierte un clip o la señal de una cámara en visuales ASCII en vivo. Deja que la música marque el movimiento o activa los efectos con el mouse o el teclado. Proyecta los visuales y mantén los controles en tu pantalla.</p>
   <div class="cta-row">
     {% include download-latest-button.html label="Descargar la última versión" %}
   </div>
@@ -57,7 +57,7 @@ nav_exclude: true
   <p class="kicker">Capacidades</p>
   <h2 id="capabilities-heading">Rápido cuando lo necesitas. Detallado cuando lo quieres.</h2>
   <div class="stack-list">
-    <article class="card"><h3>Video y cámara</h3><p>Usa clips o cámaras en vivo como material base y conviértelos en visuales ASCII, de celda, pixel y glyph.</p></article>
+    <article class="card"><h3>Video y cámara</h3><p>Usa una cámara en vivo o carga un video. Pausa el clip para fijar un fotograma mientras los efectos siguen en movimiento. Pulsa Play para continuar desde ese punto.</p></article>
     <article class="card"><h3>Movimiento reactivo al sonido</h3><p>Deja que ritmo, brillo, densidad y bandas de frecuencia muevan la imagen para que los visuales respondan al set.</p></article>
     <article class="card"><h3>Control de paleta, dithering y glifos</h3><p>Combina 21 paletas integradas con dithering Bayer, controles de profundidad y color de glifos, conjuntos multilingües y rampas Unicode personalizadas.</p></article>
     <article class="card"><h3>De bloques grandes a detalles finos</h3><p>Ajusta el tamaño y la separación de las celdas o activa Advanced Density para usar hasta 900 columnas.</p></article>
@@ -67,9 +67,11 @@ nav_exclude: true
 </section>
 
 <section class="section-band" aria-labelledby="release-heading">
-  <p class="kicker">Última versión</p>
-  <h2 id="release-heading">v{{ site.data.product.latest_release.version }}: Actualización del runtime NDI.</h2>
-  <p class="section-intro">El video nativo compartido ahora incluye el runtime NDI 6.4.0.</p>
+  <p class="kicker">Última versión · v{{ site.data.product.latest_release.version }}</p>
+  <h2 id="release-heading">Haz que una onda recorra tu video.</h2>
+  <p class="section-intro">Activa <a href="{{ '/es/docs/overview/features/#interactive-3d-cells' | relative_url }}">3D touch</a> para que las zonas más brillantes de la imagen se eleven en forma de columnas o mosaicos flotantes. Arrastra para girar la cámara alrededor de la cuadrícula. Elige Ripple y haz clic donde quieras que empiece la onda.</p>
+  <p class="section-intro">Pega el enlace de un video, una lista de reproducción o un canal en la <a href="{{ '/es/docs/overview/features/#youtube-queue' | relative_url }}">cola de YouTube</a>. Remix reproduce una copia local mientras carga el siguiente clip. Úsala solo si YouTube permite el acceso automatizado y tienes permiso para descargar y remezclar la grabación.</p>
+  <p class="section-intro">Elige <a href="{{ '/es/docs/overview/features/#copy-as-ascii-text' | relative_url }}">Copy as ASCII text</a> para pegar la cuadrícula plana en un editor de texto. Se conservan los caracteres, los espacios y los saltos de línea.</p>
   <p class="release-link"><a href="{{ '/es/docs/overview/changelog-baseline/' | relative_url }}">Ver las novedades de v{{ site.data.product.latest_release.version }}</a></p>
 </section>
 

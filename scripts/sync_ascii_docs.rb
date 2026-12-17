@@ -90,6 +90,8 @@ SECTION_ALIASES = {
   "README.md#what-this-project-is" => "/docs/overview/ascii-vj-remix/#what-this-project-is",
   "README.md#current-capabilities" => "/docs/overview/features/#current-capabilities",
   "docs/USER_GUIDE.md#current-capabilities" => "/docs/overview/features/#current-capabilities",
+  "docs/USER_GUIDE.md#youtube-queue" => "/docs/overview/features/#youtube-queue",
+  "docs/USER_GUIDE.md#interactive-3d-cells" => "/docs/overview/features/#interactive-3d-cells",
   "docs/USER_GUIDE.md#native-video-sharing" => "/docs/overview/features/#native-video-sharing",
   "docs/USER_GUIDE.md#spatial-visuals-and-trails-110" => "/docs/overview/features/#spatial-visuals-and-trails-110",
   "docs/USER_GUIDE.md#fractal-accents" => "/docs/overview/features/#fractal-accents",
@@ -176,6 +178,18 @@ module SyncAsciiDocs
     (released + [target]).compact.uniq.each do |version|
       content = content.gsub("Available in the #{version} candidate; see [release status]", "Added in #{version}; see [release record]")
     end
+    # The 1.4.0 release bundles the queue on all three platforms. Some upstream
+    # passages still describe the Mac Dev build or omit user-requested downloads.
+    if released.include?("1.4.0")
+      content = content
+        .sub("Standard online runtime paths are limited to", "Standard online runtime paths include")
+        .sub("Only the bundled YouTube Dev candidates may retrieve user-requested\n  recordings.",
+             "Desktop releases and Dev builds with bundled helpers can retrieve recordings\n  on request through the [YouTube queue](/docs/overview/features/#youtube-queue).")
+        .sub("Intentional internet paths are limited to the updater check/download flow and\n  production-only reviewed/sanitized crash report submission.",
+             "Internet access covers updates, reviewed production crash reports and\n  [YouTube downloads](/docs/overview/features/#youtube-queue) on request.")
+        .sub("recordings totaling up to 1 GiB on this Mac.", "recordings totaling up to 1 GiB in the local cache.")
+        .sub("The updater is the intentional online path. It reads:", "The updater reads the public release manifest.")
+    end
     content
   end
 
@@ -233,6 +247,13 @@ module SyncAsciiDocs
   def source_note(files)
     "\n\n## Source Material\n\nThis page is generated from ASCII VJ Remix source material. Primary sources:\n" +
       files.map { |file| "- [#{file}](#{source_link(file)})" }.join("\n") + "\n"
+  end
+
+  def quickstart_setup
+    # Keep the optional packaging procedure in Contributing, off the main setup path.
+    source_sections("docs/CONTRIBUTORS.md", ["Prerequisites", "First-Time Setup"])
+      .sub(/^### Optional YouTube Dev package\n.*?(?=^### |\z)/m,
+           "To test the queue locally, build the [optional YouTube Dev package](/docs/development/contributing/#optional-youtube-dev-package).\n\n")
   end
 
   def pages
@@ -340,7 +361,7 @@ module SyncAsciiDocs
         git checkout #{SOURCE_REF}
         ```
 
-        #{source_sections("docs/CONTRIBUTORS.md", ["Prerequisites", "First-Time Setup"])}
+        #{quickstart_setup}
 
         ## First Verification Path
 
@@ -350,7 +371,7 @@ module SyncAsciiDocs
 
         ## Development Boundary
 
-        Do not add hosted fonts, CDNs, online decoders, telemetry, or hosted runtime dependencies. Keep runtime assets bundled locally. Media stays local unless the user enables video sharing: NDI uses the LAN; Syphon shares with apps on the same Mac. Transport audio is not supported.
+        Keep rendering functional offline. See [Security Principles](/docs/operations/security/#security-principles) for network access and local media handling.
 
         #{source_note(["docs/CONTRIBUTORS.md", "docs/TESTING.md", "docs/RELEASING.md"])}
       MD
@@ -415,6 +436,7 @@ module SyncAsciiDocs
         - Use focused checks before broad release gates while developing.
         - Run renderer checks after changing shared math, presets, backend behavior, source adapters, transitions, audio modulation, or Pop Out behavior.
         - Run `npm run smoke:video-playback` after changing playback settings or preset ownership. See [Testing: Audio response](/docs/operations/testing/#audio-response) for coverage, local-file soak options, and native audio-device limits.
+        - See [playback, copy and 3D checks](/docs/operations/testing/#14-playback-copy-and-3d-checks) for YouTube queue fixtures, clipboard tests and interactive rendering checks.
         - Run desktop/release checks after changing Tauri capabilities, updater config, signing, crash reporting, native output, or platform packaging.
         - Before packaging, follow [Distribution notices and corresponding source](/docs/operations/release/#distribution-notices-and-corresponding-source) for notice staging, source archives and `npm run check:distribution`.
         - Keep secrets and signing material out of committed source.
